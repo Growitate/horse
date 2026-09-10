@@ -1,0 +1,62 @@
+import React, { useState, useEffect } from 'react';
+import { Routes, Route, useLocation } from 'react-router-dom';
+import Navbar from './components/layout/Navbar';
+import Footer from './components/layout/Footer';
+import ContactModal from './components/ui/ContactModal';
+
+// Pages
+import Home from './pages/Home';
+import AboutUs from './pages/AboutUs';
+import OurEquipments from './pages/OurEquipments';
+import ContactUs from './pages/ContactUs';
+import NotFound from './pages/NotFound';
+
+import Certifications from './pages/Certifications';
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
+export default function App() {
+  const [contactModalOpen, setContactModalOpen] = useState(false);
+  const [contactInterest, setContactInterest] = useState('General Inquiry');
+
+  const handleOpenContact = (interest = 'General Inquiry') => {
+    setContactInterest(typeof interest === 'string' ? interest : 'General Inquiry');
+    setContactModalOpen(true);
+  };
+
+  return (
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: '#ffffff', color: '#121512' }}>
+      <ScrollToTop />
+      <Navbar onOpenContact={() => handleOpenContact('General Inquiry')} />
+      
+      <main style={{ flex: 1, backgroundColor: '#ffffff' }}>
+        <Routes>
+          <Route path="/" element={<Home onOpenContact={handleOpenContact} />} />
+          <Route path="/about-us" element={<AboutUs onOpenContact={handleOpenContact} />} />
+          <Route path="/our-equipments" element={<OurEquipments onOpenContact={handleOpenContact} />} />
+          <Route path="/equipments" element={<OurEquipments onOpenContact={handleOpenContact} />} />
+          <Route path="/certifications" element={<Certifications onOpenContact={handleOpenContact} />} />
+          <Route path="/certificates" element={<Certifications onOpenContact={handleOpenContact} />} />
+          <Route path="/contact" element={<ContactUs />} />
+          <Route path="/contact-us" element={<ContactUs />} />
+          <Route path="/404" element={<NotFound />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+
+      <Footer onOpenContact={() => handleOpenContact('General Inquiry')} />
+      
+      <ContactModal
+        isOpen={contactModalOpen}
+        onClose={() => setContactModalOpen(false)}
+        initialInterest={contactInterest}
+      />
+    </div>
+  );
+}

@@ -1,0 +1,416 @@
+import React, { useState } from 'react';
+import { Mail, Phone, MapPin, Clock, Send, CheckCircle2 } from 'lucide-react';
+import { siteConfig } from '../data/siteData';
+
+export default function ContactUs() {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    company: '',
+    country: '',
+    program: 'Horse Rugs & Blankets Bulk Order',
+    message: ''
+  });
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSubmitted(true);
+  };
+
+  return (
+    <div style={{ paddingTop: '110px', backgroundColor: '#ffffff' }}>
+      {/* Header */}
+      <section style={{ padding: '60px 24px 40px', textAlign: 'center', backgroundColor: '#ffffff' }}>
+        <div className="container" style={{ maxWidth: '840px' }}>
+          <div className="badge" style={{ marginBottom: '16px' }}>
+            <span className="badge-dot" />
+            <span>Global Export & Manufacturing Desk</span>
+          </div>
+          <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', marginBottom: '18px', color: 'var(--text-main)' }}>
+            Get in Touch With Vicron Overseas
+          </h1>
+          <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem', lineHeight: 1.6 }}>
+            Whether you are inquiring about horse rug bulk production, private label sampling, custom equestrian bags, or international export shipping, our export team in Kanpur, India is ready to assist you.
+          </p>
+        </div>
+      </section>
+
+      {/* Main Content: Info Cards + Form */}
+      <section className="section-padding" style={{ paddingTop: '20px', backgroundColor: '#ffffff' }}>
+        <div className="container">
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+              gap: '48px',
+              alignItems: 'start'
+            }}
+          >
+            {/* Left: Contact Info & Hours */}
+            <div>
+              <h2 style={{ fontSize: '2rem', marginBottom: '24px', color: 'var(--text-main)' }}>
+                Manufacturing & Export Desk
+              </h2>
+              <p style={{ color: 'var(--text-muted)', fontSize: '1.02rem', lineHeight: 1.7, marginBottom: '32px' }}>
+                Our 7,000+ sq. metre manufacturing facility and export headquarters are located in the historic equestrian manufacturing hub of Kanpur, Uttar Pradesh, India.
+              </p>
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', marginBottom: '40px' }}>
+                <div
+                  className="card-dark"
+                  style={{ padding: '24px', display: 'flex', alignItems: 'flex-start', gap: '16px', backgroundColor: '#ffffff' }}
+                >
+                  <div
+                    style={{
+                      width: '46px',
+                      height: '46px',
+                      borderRadius: '12px',
+                      backgroundColor: 'rgba(197, 146, 35, 0.1)',
+                      border: '1px solid var(--border-gold)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      color: 'var(--accent-gold)',
+                      flexShrink: 0
+                    }}
+                  >
+                    <MapPin size={22} />
+                  </div>
+                  <div>
+                    <h4 style={{ fontSize: '1.1rem', color: 'var(--text-main)', marginBottom: '4px' }}>Factory & Office Location</h4>
+                    <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', lineHeight: 1.5 }}>
+                      {siteConfig.address}
+                    </p>
+                  </div>
+                </div>
+
+                <div
+                  className="card-dark"
+                  style={{ padding: '24px', display: 'flex', alignItems: 'flex-start', gap: '16px', backgroundColor: '#ffffff' }}
+                >
+                  <div
+                    style={{
+                      width: '46px',
+                      height: '46px',
+                      borderRadius: '12px',
+                      backgroundColor: 'rgba(197, 146, 35, 0.1)',
+                      border: '1px solid var(--border-gold)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      color: 'var(--accent-gold)',
+                      flexShrink: 0
+                    }}
+                  >
+                    <Phone size={22} />
+                  </div>
+                  <div>
+                    <h4 style={{ fontSize: '1.1rem', color: 'var(--text-main)', marginBottom: '4px' }}>Phone / WhatsApp Support</h4>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                      <a href={`tel:${siteConfig.phone}`} style={{ color: 'var(--text-muted)', fontSize: '0.92rem' }}>
+                        {siteConfig.phone}
+                      </a>
+                      <a href={`tel:${siteConfig.secondaryPhone}`} style={{ color: 'var(--text-muted)', fontSize: '0.92rem' }}>
+                        {siteConfig.secondaryPhone}
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  className="card-dark"
+                  style={{ padding: '24px', display: 'flex', alignItems: 'flex-start', gap: '16px', backgroundColor: '#ffffff' }}
+                >
+                  <div
+                    style={{
+                      width: '46px',
+                      height: '46px',
+                      borderRadius: '12px',
+                      backgroundColor: 'rgba(197, 146, 35, 0.1)',
+                      border: '1px solid var(--border-gold)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      color: 'var(--accent-gold)',
+                      flexShrink: 0
+                    }}
+                  >
+                    <Mail size={22} />
+                  </div>
+                  <div>
+                    <h4 style={{ fontSize: '1.1rem', color: 'var(--text-main)', marginBottom: '4px' }}>Export Inquiries Email</h4>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                      <a href={`mailto:${siteConfig.email}`} style={{ color: 'var(--text-muted)', fontSize: '0.92rem' }}>
+                        {siteConfig.email}
+                      </a>
+                      <a href={`mailto:${siteConfig.secondaryEmail}`} style={{ color: 'var(--text-muted)', fontSize: '0.92rem' }}>
+                        {siteConfig.secondaryEmail}
+                      </a>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  className="card-dark"
+                  style={{ padding: '24px', display: 'flex', alignItems: 'flex-start', gap: '16px', backgroundColor: '#ffffff' }}
+                >
+                  <div
+                    style={{
+                      width: '46px',
+                      height: '46px',
+                      borderRadius: '12px',
+                      backgroundColor: 'rgba(197, 146, 35, 0.1)',
+                      border: '1px solid var(--border-gold)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      color: 'var(--accent-gold)',
+                      flexShrink: 0
+                    }}
+                  >
+                    <Clock size={22} />
+                  </div>
+                  <div>
+                    <h4 style={{ fontSize: '1.1rem', color: 'var(--text-main)', marginBottom: '4px' }}>Working Hours</h4>
+                    <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', lineHeight: 1.5 }}>
+                      {siteConfig.hours}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Interactive Form */}
+            <div
+              style={{
+                backgroundColor: '#ffffff',
+                border: '1px solid rgba(0, 0, 0, 0.08)',
+                borderRadius: '28px',
+                padding: '40px',
+                boxShadow: '0 20px 50px rgba(0, 0, 0, 0.06)'
+              }}
+            >
+              {submitted ? (
+                <div style={{ textAlign: 'center', padding: '48px 20px' }}>
+                  <div
+                    style={{
+                      width: '72px',
+                      height: '72px',
+                      borderRadius: '50%',
+                      backgroundColor: 'rgba(197, 146, 35, 0.15)',
+                      border: '2px solid var(--accent-gold)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      margin: '0 auto 24px'
+                    }}
+                  >
+                    <CheckCircle2 size={40} color="var(--accent-gold)" />
+                  </div>
+                  <h3 style={{ fontSize: '2rem', marginBottom: '12px', color: 'var(--text-main)' }}>
+                    Inquiry Sent Successfully!
+                  </h3>
+                  <p style={{ color: 'var(--text-muted)', fontSize: '1.05rem', lineHeight: 1.6, maxWidth: '440px', margin: '0 auto 28px' }}>
+                    Thank you, {formData.name}. Our export coordinator will review your requirements and reach out within 24 hours with quotations and catalog details.
+                  </p>
+                  <button
+                    onClick={() => setSubmitted(false)}
+                    className="btn-secondary"
+                  >
+                    <span>Send Another Inquiry</span>
+                  </button>
+                </div>
+              ) : (
+                <div>
+                  <h3 style={{ fontSize: '1.8rem', marginBottom: '8px', color: 'var(--text-main)' }}>
+                    Request Quotation or Samples
+                  </h3>
+                  <p style={{ color: 'var(--text-muted)', fontSize: '0.95rem', marginBottom: '28px' }}>
+                    Fill out the form below to receive our latest B2B export price list and sample swatch information.
+                  </p>
+
+                  <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                    <div>
+                      <label style={{ display: 'block', fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '6px' }}>
+                        Your Full Name *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        placeholder="e.g. John Doe"
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        style={{
+                          width: '100%',
+                          padding: '14px 18px',
+                          backgroundColor: '#f8f7f4',
+                          border: '1px solid rgba(0, 0, 0, 0.1)',
+                          borderRadius: '12px',
+                          color: 'var(--text-main)',
+                          outline: 'none',
+                          fontSize: '0.95rem'
+                        }}
+                      />
+                    </div>
+
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
+                      <div>
+                        <label style={{ display: 'block', fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '6px' }}>
+                          Email Address *
+                        </label>
+                        <input
+                          type="email"
+                          required
+                          placeholder="e.g. buyer@equinecompany.com"
+                          value={formData.email}
+                          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                          style={{
+                            width: '100%',
+                            padding: '14px 18px',
+                            backgroundColor: '#f8f7f4',
+                            border: '1px solid rgba(0, 0, 0, 0.1)',
+                            borderRadius: '12px',
+                            color: 'var(--text-main)',
+                            outline: 'none',
+                            fontSize: '0.95rem'
+                          }}
+                        />
+                      </div>
+                      <div>
+                        <label style={{ display: 'block', fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '6px' }}>
+                          Phone / WhatsApp Number
+                        </label>
+                        <input
+                          type="tel"
+                          placeholder="e.g. +1 (555) 123-4567"
+                          value={formData.phone}
+                          onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                          style={{
+                            width: '100%',
+                            padding: '14px 18px',
+                            backgroundColor: '#f8f7f4',
+                            border: '1px solid rgba(0, 0, 0, 0.1)',
+                            borderRadius: '12px',
+                            color: 'var(--text-main)',
+                            outline: 'none',
+                            fontSize: '0.95rem'
+                          }}
+                        />
+                      </div>
+                    </div>
+
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
+                      <div>
+                        <label style={{ display: 'block', fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '6px' }}>
+                          Company / Brand Name
+                        </label>
+                        <input
+                          type="text"
+                          placeholder="e.g. Apex Equestrian Ltd"
+                          value={formData.company}
+                          onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                          style={{
+                            width: '100%',
+                            padding: '14px 18px',
+                            backgroundColor: '#f8f7f4',
+                            border: '1px solid rgba(0, 0, 0, 0.1)',
+                            borderRadius: '12px',
+                            color: 'var(--text-main)',
+                            outline: 'none',
+                            fontSize: '0.95rem'
+                          }}
+                        />
+                      </div>
+                      <div>
+                        <label style={{ display: 'block', fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '6px' }}>
+                          Country of Import
+                        </label>
+                        <input
+                          type="text"
+                          placeholder="e.g. USA, Germany, UK, Australia"
+                          value={formData.country}
+                          onChange={(e) => setFormData({ ...formData, country: e.target.value })}
+                          style={{
+                            width: '100%',
+                            padding: '14px 18px',
+                            backgroundColor: '#f8f7f4',
+                            border: '1px solid rgba(0, 0, 0, 0.1)',
+                            borderRadius: '12px',
+                            color: 'var(--text-main)',
+                            outline: 'none',
+                            fontSize: '0.95rem'
+                          }}
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label style={{ display: 'block', fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '6px' }}>
+                        Product Category / Service of Interest
+                      </label>
+                      <select
+                        value={formData.program}
+                        onChange={(e) => setFormData({ ...formData, program: e.target.value })}
+                        style={{
+                          width: '100%',
+                          padding: '14px 18px',
+                          backgroundColor: '#f8f7f4',
+                          border: '1px solid rgba(0, 0, 0, 0.1)',
+                          borderRadius: '12px',
+                          color: 'var(--text-main)',
+                          outline: 'none',
+                          fontSize: '0.95rem'
+                        }}
+                      >
+                        <option value="Horse Rugs & Blankets Bulk Order">Horse Rugs & Blankets Bulk Order</option>
+                        <option value="Equestrian Bags & Luggage Inquiry">Equestrian Bags & Luggage Inquiry</option>
+                        <option value="Halters, Lead Ropes & Saddle Pads">Halters, Lead Ropes & Saddle Pads</option>
+                        <option value="Horse Protective Boots & Bandages">Horse Protective Boots & Bandages</option>
+                        <option value="Custom OEM & Private Label Sampling">Custom OEM & Private Label Sampling</option>
+                        <option value="Worldwide Export & Distribution Partnership">Worldwide Export & Distribution Partnership</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label style={{ display: 'block', fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '6px' }}>
+                        Your Inquiry & Specifications
+                      </label>
+                      <textarea
+                        rows={4}
+                        placeholder="Please include product codes, estimated quantities, custom branding requirements, or destination port..."
+                        value={formData.message}
+                        onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                        style={{
+                          width: '100%',
+                          padding: '14px 18px',
+                          backgroundColor: '#f8f7f4',
+                          border: '1px solid rgba(0, 0, 0, 0.1)',
+                          borderRadius: '12px',
+                          color: 'var(--text-main)',
+                          outline: 'none',
+                          fontSize: '0.95rem',
+                          resize: 'vertical'
+                        }}
+                      />
+                    </div>
+
+                    <button
+                      type="submit"
+                      className="btn-primary"
+                      style={{ width: '100%', padding: '16px', fontSize: '1.02rem', marginTop: '8px' }}
+                    >
+                      <span>Submit Export Inquiry</span>
+                      <Send size={16} />
+                    </button>
+                  </form>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
