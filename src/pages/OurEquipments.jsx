@@ -304,7 +304,14 @@ export default function OurEquipments({ onOpenContact }) {
                 >
                   {/* Equipment Photo or Header Badge */}
                   {item.image ? (
-                    <div style={{ position: 'relative', height: '260px', overflow: 'hidden' }}>
+                    <div
+                      style={{
+                        position: 'relative',
+                        height: '260px',
+                        overflow: 'hidden',
+                        backgroundColor: item.category === 'Bridles' ? '#f5f4f0' : 'transparent'
+                      }}
+                    >
                       <img
                         src={item.image}
                         alt={item.name}
@@ -319,7 +326,9 @@ export default function OurEquipments({ onOpenContact }) {
                         style={{
                           width: '100%',
                           height: '100%',
-                          objectFit: 'cover',
+                          objectFit: item.category === 'Bridles' ? 'contain' : 'cover',
+                          objectPosition: 'center',
+                          padding: item.category === 'Bridles' ? '6px' : '0',
                           transition: 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)'
                         }}
                         className="equipment-img"
