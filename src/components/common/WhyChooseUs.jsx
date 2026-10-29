@@ -165,7 +165,7 @@ export default function WhyChooseUs({ className = '' }) {
           >
             {/* Background Image */}
             <img
-              src="/assets/XSHU09wyh0gz2sbis7SfR8Vo5c.jpg"
+              src="/assets/manufacturing unit  (1).jpg"
               alt="Vicron Overseas 7000+ sq metre manufacturing facility"
               loading="lazy"
               decoding="async"
@@ -175,7 +175,7 @@ export default function WhyChooseUs({ className = '' }) {
                 width: '100%',
                 height: '100%',
                 objectFit: 'cover',
-                objectPosition: 'center 25%',
+                objectPosition: 'center 40%',
                 transition: 'transform 0.7s cubic-bezier(0.16, 1, 0.3, 1)'
               }}
               className="featured-bg-img"

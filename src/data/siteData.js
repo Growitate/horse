@@ -5,6 +5,7 @@ export const siteConfig = {
   email: "info@vicronoverseas.com",
   website: "www.vicronoverseas.com",
   linkedin: "https://www.linkedin.com/in/madhur-pandey-bb7943340",
+  instagram: "https://www.instagram.com/vicron.overseas?rpxt=MWJkaDdkZW43NTl0bA%3D%3D&utm_source=qr",
   officeAddress: "102/A, 100 Feet Road, Yashoda Nagar, Kanpur 208011",
   worksAddress: "E-55, Road No. 9, Udyog Kunj, Dada Nagar, Industrial Area, Kanpur, Uttar Pradesh 208022",
   address: "E-55, Road No. 9, Udyog Kunj, Dada Nagar, Industrial Area, Kanpur, Uttar Pradesh 208022",
