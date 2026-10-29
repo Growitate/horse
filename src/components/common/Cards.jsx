@@ -382,11 +382,55 @@ export function StaffCard({ member, onContact }) {
             bottom: '16px',
             left: '20px',
             right: '20px',
-            zIndex: 2
+            zIndex: 2,
+            display: 'flex',
+            alignItems: 'flex-end',
+            justifyContent: 'space-between',
+            gap: '12px'
           }}
         >
-          <h3 style={{ fontSize: '1.45rem', color: '#ffffff', marginBottom: '2px' }}>{member.name}</h3>
-          <p style={{ color: '#ffd980', fontSize: '0.88rem', fontWeight: '500' }}>{member.role}</p>
+          <div>
+            <h3 style={{ fontSize: '1.45rem', color: '#ffffff', marginBottom: '2px' }}>{member.name}</h3>
+            <p style={{ color: '#ffd980', fontSize: '0.88rem', fontWeight: '500' }}>{member.role}</p>
+          </div>
+          {member.linkedin && (
+            <a
+              href={member.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={`${member.name} on LinkedIn`}
+              aria-label={`${member.name} on LinkedIn`}
+              style={{
+                width: '36px',
+                height: '36px',
+                borderRadius: '50%',
+                backgroundColor: 'rgba(255, 255, 255, 0.2)',
+                backdropFilter: 'blur(8px)',
+                border: '1px solid rgba(255, 255, 255, 0.35)',
+                color: '#ffffff',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                transition: 'all 0.25s ease',
+                flexShrink: 0,
+                textDecoration: 'none'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = '#0077b5';
+                e.currentTarget.style.borderColor = '#0077b5';
+                e.currentTarget.style.transform = 'scale(1.08)';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.2)';
+                e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.35)';
+                e.currentTarget.style.transform = 'scale(1)';
+              }}
+            >
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45c-.9 0-1.63.73-1.63 1.63 0 .9.73 1.63 1.63 1.63.9 0 1.63-.73 1.63-1.63 0-.9-.73-1.63-1.63-1.63z" />
+              </svg>
+            </a>
+          )}
         </div>
       </div>
 

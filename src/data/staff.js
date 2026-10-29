@@ -5,6 +5,7 @@ export const staff = [
     name: "Madhur Pandey",
     role: "Managing Director & Head of Global Operations",
     experience: "5+ Years Industry Leadership",
+    linkedin: "https://www.linkedin.com/in/madhur-pandey-bb7943340",
     image: "/assets/0waKbqeE9ncT9BRDL7gvN6916L8.jpg",
     bio: "Madhur leads Vicron Overseas with a forward-thinking vision for equestrian manufacturing excellence. Under his guidance, the company has expanded its modern 7,000+ sq. metre facility, driving global exports across key markets including the USA, Germany, the UK, and Australia.",
     certifications: [

@@ -4,6 +4,7 @@ export const siteConfig = {
   phone: "+91 798 379 1314",
   email: "info@vicronoverseas.com",
   website: "www.vicronoverseas.com",
+  linkedin: "https://www.linkedin.com/in/madhur-pandey-bb7943340",
   officeAddress: "102/A, 100 Feet Road, Yashoda Nagar, Kanpur 208011",
   worksAddress: "E-55, Road No. 9, Udyog Kunj, Dada Nagar, Industrial Area, Kanpur, Uttar Pradesh 208022",
   address: "E-55, Road No. 9, Udyog Kunj, Dada Nagar, Industrial Area, Kanpur, Uttar Pradesh 208022",
