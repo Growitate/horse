@@ -251,6 +251,8 @@ export default function AboutUs({ onOpenContact }) {
               <img
                 src="/assets/nzI137CfxllkvPXf3YuDbzLyY.jpg"
                 alt="Vicron Overseas Manufacturing Facility"
+                loading="lazy"
+                decoding="async"
                 style={{
                   position: 'absolute',
                   inset: 0,

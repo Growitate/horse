@@ -6,8 +6,8 @@ const bannerSlides = [
   {
     id: 1,
     title: 'Delivering Reliable\nEquestrian Gear\nAcross The Globe',
-    image: '/assets/f3dz4BqlpN93sqOVI8ea1cnJO2U.jpg',
-    bgPosition: '64.7% 0.9%',
+    image: '/assets/manufacturing unit  (1).jpg',
+    bgPosition: 'center 35%',
     stats: [
       { value: '7,000+', label: 'Sq. Metre Facility' },
       { value: '50+', label: 'Advanced Machines' },
@@ -18,8 +18,8 @@ const bannerSlides = [
   {
     id: 2,
     title: 'State-of-the-Art\nManufacturing Plant\nIn Kanpur, India',
-    image: '/assets/UaT73cZOiccTAaBv8jCSnfCPqo.jpg',
-    bgPosition: 'center 40%',
+    image: '/assets/PRODUCTION UNIT .avif',
+    bgPosition: 'center center',
     stats: [
       { value: '50+', label: 'Specialized Pattern Machines' },
       { value: '100%', label: 'In-House Quality Control' },
@@ -30,10 +30,9 @@ const bannerSlides = [
   {
     id: 3,
     title: 'Precision Cutting &\nComputerized Quilting\nProduction Lines',
-    image: '/assets/bINQtdew4V4yRnkGBSKy5npets.jpg',
-    bgPosition: 'center 35%',
+    image: '/assets/storage room.jpg',
+    bgPosition: 'center 40%',
     stats: [
-      { value: '15,000+', label: 'Monthly Rug Capacity' },
       { value: '100+', label: 'Master Craftsmen & Technicians' },
       { value: '0%', label: 'Defect Tolerance Policy' },
       { value: '24-48h', label: 'Rapid Sample Turnaround' }
@@ -91,6 +90,8 @@ export default function StatisticBanner() {
               key={slide.id}
               src={slide.image}
               alt={slide.title}
+              loading="lazy"
+              decoding="async"
               initial={{ opacity: 0, scale: 1.04 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
@@ -179,7 +180,7 @@ export default function StatisticBanner() {
                 className="statistic-items-grid"
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(4, 1fr)',
+                  gridTemplateColumns: `repeat(${slide.stats.length}, 1fr)`,
                   gap: 'clamp(16px, 2.5vw, 32px)',
                   alignItems: 'flex-start'
                 }}

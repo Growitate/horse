@@ -10,9 +10,7 @@ const productCategories = [
   { label: 'Halters & Lead Ropes', path: '/our-equipments?category=Halters%20%26%20Lead%20Ropes' },
   { label: 'Saddle Pads', path: '/our-equipments?category=Saddle%20Pads' },
   { label: 'Horse Boots & Bandages', path: '/our-equipments?category=Horse%20Boots%20%26%20Bandages' },
-  { label: 'Bridles', path: '/our-equipments?category=Bridles' },
-  { label: 'Girths', path: '/our-equipments?category=Girths' },
-  { label: 'Fly Mask & Horse Rubber Items', path: '/our-equipments?category=Fly%20Mask%20%26%20Horse%20Rubber%20Items' }
+  { label: 'Bridles', path: '/our-equipments?category=Bridles' }
 ];
 
 export default function Navbar({ onOpenContact }) {
@@ -114,11 +112,11 @@ export default function Navbar({ onOpenContact }) {
             }}
           >
             <img
-              src="/assets/vicron-logo-white.png"
+              src="/assets/vicron-logo-white-bold.png"
               alt="Vicron Overseas Logo"
               style={{
-                height: 'clamp(36px, 4.2vw, 44px)',
-                width: 'clamp(36px, 4.2vw, 44px)',
+                height: 'clamp(38px, 4.5vw, 46px)',
+                width: 'clamp(38px, 4.5vw, 46px)',
                 objectFit: 'contain',
                 flexShrink: 0,
                 filter: 'drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6))'

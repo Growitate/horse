@@ -298,6 +298,8 @@ export default function ServicesShowcase({ onOpenContact }) {
                       <img
                         src={item.thumbnail}
                         alt={item.title}
+                        loading="lazy"
+                        decoding="async"
                         onError={(e) => {
                           if (item.fallbackThumbnail && e.target.src !== item.fallbackThumbnail) {
                             e.target.src = item.fallbackThumbnail;

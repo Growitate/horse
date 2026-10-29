@@ -1575,49 +1575,25 @@ export const equipments = [
 
   // 6. BRIDLES
   {
-    id: 'anatomic-leather-bridle',
-    code: 'VOBRD#7001',
-    name: 'Anatomical Padded Leather Bridle',
+    id: 'fancy-stitch-padded-bridle-bl20521',
+    code: 'BL-20521',
+    name: 'Fancy Stitched Padded Leather Bridle',
     category: 'Bridles',
-    badge: 'Vegetable Tanned Leather',
-    image: '/assets/BWu826SEtWEAayfTNLgdmeRQk.jpg',
-    description: 'Crafted from premium full-grain vegetable tanned leather with an anatomically curved padded monocrown, softly lined crank noseband, and stainless steel hardware for optimal equine comfort.',
+    badge: 'Fancy Contrast Stitching',
+    image: '/assets/bridel BL-20521.webp',
+    description: 'Expertly handcrafted English leather bridle featuring elegant decorative white contrast stitching along the padded browband and noseband. Engineered with soft cowhide padding, adjustable cheekpieces, and durable stainless steel buckles for superior comfort and control.',
     features: [
-      'Anatomical Pressure-Relief Monocrown Headpiece',
-      'Soft Supple Leather with Hand-Finished Stitching',
-      'Padded Crank Noseband with Flash Attachment',
-      'Rust-Proof Stainless Steel Roller Buckles'
+      'Elegant Decorative White Contrast Stitching Pattern',
+      'Ergonomically Padded Browband & Wide Cavesson Noseband',
+      'Supple English-Grade Leather with Hand-Beveled Edges',
+      'Heavy-Duty Stainless Steel Roller Buckles & Hardware'
     ],
     specs: {
-      itemCode: 'VOBRD#7001',
-      material: 'Full Grain Vegetable Tanned Leather',
-      padding: 'Ultra-Soft Cowhide Foam Padding',
-      hardware: '316 Stainless Steel Buckles',
-      sizes: 'Pony, Cob, Full, Extra Full'
-    }
-  },
-
-  // 7. GIRTHS
-  {
-    id: 'ergonomic-anatomic-leather-girth',
-    code: 'VOGRT#8001',
-    name: 'Ergonomic Anatomic Leather Girth',
-    category: 'Girths',
-    badge: 'Ergonomic Elbow Cutout',
-    image: '/assets/4cSLEel9EKahqMVAriAxR1QTsSQ.jpg',
-    description: 'Anatomically shaped leather girth contoured to allow maximum elbow freedom. Lined with soft calfskin padding, triple-layer heavy elastic at both ends, and central D-ring for training aids.',
-    features: [
-      'Anatomical Contour for Complete Elbow Clearance',
-      'Triple-Layer Heavy Duty Elastic at Both Ends',
-      'Soft Non-Chafe Calfskin Padded Underside',
-      'Central Carabiner & Side D-Rings for Attachments'
-    ],
-    specs: {
-      itemCode: 'VOGRT#8001',
-      material: 'Full Grain Leather with Calfskin Lining',
-      elastic: 'Heavy Duty Triple-Ply Elastic Inserts',
-      hardware: 'Stainless Steel Roller Buckles',
-      lengths: '110cm - 145cm (44" - 58")'
+      itemCode: 'BL-20521',
+      material: 'Premium Full-Grain English Leather',
+      padding: 'Soft Ergonomic Cowhide Cushioning',
+      hardware: 'High-Grade Stainless Steel Hardware',
+      sizes: 'Pony, Cob, Full, Warmblood'
     }
   }
 ];

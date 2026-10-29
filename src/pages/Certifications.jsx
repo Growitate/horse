@@ -370,6 +370,8 @@ export default function Certifications() {
                       <img
                         src={currentPageObj.imageUrl}
                         alt={`${cert.title} - Page ${activePage + 1}`}
+                        loading="lazy"
+                        decoding="async"
                         style={{
                           width: '100%',
                           height: 'auto',

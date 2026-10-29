@@ -7,5 +7,16 @@ export default defineConfig({
     port: 6190,
     host: true,
     allowedHosts: ['horse.growithcp.live']
+  },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          vendor: ['react', 'react-dom', 'react-router-dom'],
+          motion: ['framer-motion'],
+          icons: ['lucide-react']
+        }
+      }
+    }
   }
 });

@@ -167,6 +167,8 @@ export default function WhyChooseUs({ className = '' }) {
             <img
               src="/assets/XSHU09wyh0gz2sbis7SfR8Vo5c.jpg"
               alt="Vicron Overseas 7000+ sq metre manufacturing facility"
+              loading="lazy"
+              decoding="async"
               style={{
                 position: 'absolute',
                 inset: 0,

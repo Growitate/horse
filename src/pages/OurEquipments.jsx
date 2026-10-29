@@ -12,9 +12,7 @@ const categories = [
   'Halters & Lead Ropes',
   'Saddle Pads',
   'Horse Boots & Bandages',
-  'Bridles',
-  'Girths',
-  'Fly Mask & Horse Rubber Items'
+  'Bridles'
 ];
 
 const SunburstIcon = ({ color = 'currentColor', size = 28, className = '' }) => (
@@ -60,19 +58,6 @@ export default function OurEquipments({ onOpenContact }) {
     if (lower === 'bridles' || lower === 'bridle') {
       return 'Bridles';
     }
-    if (lower === 'girths' || lower === 'girth') {
-      return 'Girths';
-    }
-    if (
-      lower === 'fly mask & horse rubber items' ||
-      lower === 'fly mask' ||
-      lower === 'fly masks' ||
-      lower === 'rubber items' ||
-      lower === 'horse rubber items' ||
-      lower === 'fly mask and horse rubber items'
-    ) {
-      return 'Fly Mask & Horse Rubber Items';
-    }
     return categories.includes(decoded) ? decoded : 'All';
   };
 
@@ -105,9 +90,6 @@ export default function OurEquipments({ onOpenContact }) {
   };
 
   const filteredEquipments = equipments.filter((item) => {
-    if (activeCategory === 'Fly Mask & Horse Rubber Items') {
-      return false;
-    }
     if (activeCategory === 'All') return true;
     if (activeCategory === 'Horse Rugs & Blankets') {
       return item.category === 'Horse Rugs & Blankets' || item.category === 'Rugs';
@@ -326,6 +308,8 @@ export default function OurEquipments({ onOpenContact }) {
                       <img
                         src={item.image}
                         alt={item.name}
+                        loading="lazy"
+                        decoding="async"
                         onError={(e) => {
                           if (item.fallbackImage && !e.currentTarget.dataset.fallbackTried) {
                             e.currentTarget.dataset.fallbackTried = 'true';
@@ -362,10 +346,20 @@ export default function OurEquipments({ onOpenContact }) {
                         style={{
                           position: 'absolute',
                           top: '16px',
-                          right: '16px'
+                          right: '16px',
+                          zIndex: 2
                         }}
                       >
-                        <SunburstIcon color="#ffffff" size={26} />
+                        <img
+                          src="/assets/vicron-logo-white-bold.png"
+                          alt="Vicron Logo"
+                          style={{
+                            width: '28px',
+                            height: '28px',
+                            objectFit: 'contain',
+                            filter: 'drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7))'
+                          }}
+                        />
                       </div>
                     </div>
                   ) : (
@@ -393,7 +387,16 @@ export default function OurEquipments({ onOpenContact }) {
                       >
                         {item.badge}
                       </div>
-                      <SunburstIcon color="rgba(255, 255, 255, 0.6)" size={24} />
+                      <img
+                        src="/assets/vicron-logo-white-bold.png"
+                        alt="Vicron Logo"
+                        style={{
+                          width: '24px',
+                          height: '24px',
+                          objectFit: 'contain',
+                          opacity: 0.85
+                        }}
+                      />
                     </div>
                   )}
 

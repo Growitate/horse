@@ -202,6 +202,8 @@ export default function WhatWeOffer({ onOpenContact }) {
                 <img
                   src={item.image}
                   alt={item.title}
+                  loading="lazy"
+                  decoding="async"
                   onError={(e) => {
                     if (item.fallbackImage && e.target.src !== item.fallbackImage) {
                       e.target.src = item.fallbackImage;
