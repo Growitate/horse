@@ -1575,6 +1575,28 @@ export const equipments = [
 
   // 6. BRIDLES
   {
+    id: 'anatomic-leather-bridle-vo-bl20352',
+    code: 'VO#BL20352',
+    name: 'Anatomical Padded Leather Bridle',
+    category: 'Bridles',
+    badge: 'Vegetable Tanned Leather',
+    image: '/assets/VO#BL20352.webp',
+    description: 'Crafted from premium full-grain vegetable tanned leather with an anatomically curved padded monocrown, softly lined crank noseband, and stainless steel hardware for optimal equine comfort.',
+    features: [
+      'Anatomical Pressure-Relief Monocrown Headpiece',
+      'Soft Supple Leather with Hand-Finished Stitching',
+      'Padded Crank Noseband with Flash Attachment',
+      'Rust-Proof Stainless Steel Roller Buckles'
+    ],
+    specs: {
+      itemCode: 'VO#BL20352',
+      material: 'Full Grain Vegetable Tanned Leather',
+      padding: 'Ultra-Soft Cowhide Foam Padding',
+      hardware: '316 Stainless Steel Buckles',
+      sizes: 'Pony, Cob, Full, Extra Full'
+    }
+  },
+  {
     id: 'fancy-stitch-padded-bridle-bl20521',
     code: 'BL-20521',
     name: 'Fancy Stitched Padded Leather Bridle',
