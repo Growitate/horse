@@ -4,18 +4,6 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 const bannerSlides = [
   {
-    id: 1,
-    title: 'Delivering Reliable\nEquestrian Gear\nAcross The Globe',
-    image: '/assets/manufacturing unit  (1).jpg',
-    bgPosition: 'center 35%',
-    stats: [
-      { value: '7,000+', label: 'Sq. Metre Facility' },
-      { value: '50+', label: 'Advanced Machines' },
-      { value: '5+', label: 'Years Export Experience' },
-      { value: '4+', label: 'Key Global Markets (USA, DE, UK, AU)' }
-    ]
-  },
-  {
     id: 2,
     title: 'State-of-the-Art\nManufacturing Plant\nIn Kanpur, India',
     image: '/assets/PRODUCTION UNIT .avif',
