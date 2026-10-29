@@ -1580,7 +1580,7 @@ export const equipments = [
     name: 'Anatomical Padded Leather Bridle',
     category: 'Bridles',
     badge: 'Vegetable Tanned Leather',
-    image: '/assets/VO#BL20352.webp',
+    image: '/assets/VO-BL20352.webp',
     description: 'Crafted from premium full-grain vegetable tanned leather with an anatomically curved padded monocrown, softly lined crank noseband, and stainless steel hardware for optimal equine comfort.',
     features: [
       'Anatomical Pressure-Relief Monocrown Headpiece',
