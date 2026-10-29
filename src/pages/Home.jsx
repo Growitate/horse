@@ -24,12 +24,6 @@ export default function Home({ onOpenContact }) {
 
       {/* 5. STATISTIC BANNER */}
       <StatisticBanner />
-
-      {/* 6. CLIENT REVIEWS / TESTIMONIALS */}
-      <ClientReviews />
-
-      {/* 7. CONTACT US BANNER */}
-      <ContactBanner onOpenContact={onOpenContact} />
     </div>
   );
 }

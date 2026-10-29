@@ -37,15 +37,13 @@ const slides = [
 
 export default function HeroSlider({ onOpenContact }) {
   const [current, setCurrent] = useState(0);
-  const [isHovered, setIsHovered] = useState(false);
 
   useEffect(() => {
-    if (isHovered) return;
     const timer = setInterval(() => {
       setCurrent((prev) => (prev + 1) % slides.length);
-    }, 8000);
+    }, 2500);
     return () => clearInterval(timer);
-  }, [isHovered]);
+  }, []);
 
   const slide = slides[current];
 
@@ -59,8 +57,6 @@ export default function HeroSlider({ onOpenContact }) {
       }}
     >
       <section
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
         style={{
           position: 'relative',
           width: '100%',
@@ -85,7 +81,7 @@ export default function HeroSlider({ onOpenContact }) {
               initial={{ opacity: 0, scale: 1.05 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 1.1, ease: [0.25, 1, 0.5, 1] }}
+              transition={{ duration: 0.6, ease: [0.25, 1, 0.5, 1] }}
               style={{
                 position: 'absolute',
                 inset: 0,
@@ -144,7 +140,7 @@ export default function HeroSlider({ onOpenContact }) {
             width: '100%',
             maxWidth: '1380px',
             margin: '0 auto',
-            padding: '0 48px 72px 48px',
+            padding: '0 clamp(20px, 4vw, 48px) clamp(50px, 7vw, 72px) clamp(20px, 4vw, 48px)',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'flex-end',
@@ -172,12 +168,12 @@ export default function HeroSlider({ onOpenContact }) {
                 transition={{ duration: 0.4, ease: [0.25, 1, 0.5, 1] }}
                 style={{
                   fontFamily: 'var(--font-heading)',
-                  fontSize: '13px',
+                  fontSize: 'clamp(11px, 2.5vw, 13px)',
                   fontWeight: '700',
                   letterSpacing: '0.14em',
                   textTransform: 'uppercase',
                   color: '#ffcb66',
-                  marginBottom: '16px',
+                  marginBottom: '14px',
                   textShadow: '0 2px 8px rgba(0, 0, 0, 0.4)'
                 }}
               >
@@ -195,9 +191,9 @@ export default function HeroSlider({ onOpenContact }) {
                 transition={{ duration: 0.5, delay: 0.08, ease: [0.25, 1, 0.5, 1] }}
                 style={{
                   fontFamily: 'var(--font-heading)',
-                  fontSize: 'clamp(2.8rem, 5.8vw, 5.2rem)',
+                  fontSize: 'clamp(2.3rem, 5.5vw, 5.2rem)',
                   fontWeight: '800',
-                  lineHeight: 1.05,
+                  lineHeight: 1.08,
                   letterSpacing: '-0.03em',
                   color: '#ffffff',
                   margin: 0,
@@ -232,12 +228,12 @@ export default function HeroSlider({ onOpenContact }) {
                 transition={{ duration: 0.45, delay: 0.12, ease: [0.25, 1, 0.5, 1] }}
                 style={{
                   fontFamily: 'var(--font-heading)',
-                  fontSize: 'clamp(1.4rem, 2.2vw, 2.1rem)',
+                  fontSize: 'clamp(1.25rem, 2.2vw, 2rem)',
                   fontWeight: '700',
-                  lineHeight: 1.15,
+                  lineHeight: 1.18,
                   letterSpacing: '-0.02em',
                   color: '#ffffff',
-                  margin: '0 0 12px 0',
+                  margin: '0 0 10px 0',
                   textShadow: '0 2px 12px rgba(0, 0, 0, 0.4)'
                 }}
               >
@@ -255,10 +251,10 @@ export default function HeroSlider({ onOpenContact }) {
                 transition={{ duration: 0.45, delay: 0.18, ease: [0.25, 1, 0.5, 1] }}
                 style={{
                   fontFamily: 'var(--font-body)',
-                  fontSize: 'clamp(0.95rem, 1.1vw, 1.05rem)',
+                  fontSize: 'clamp(0.92rem, 1.1vw, 1.05rem)',
                   fontWeight: '400',
                   lineHeight: 1.6,
-                  color: 'rgba(255, 255, 255, 0.82)',
+                  color: 'rgba(255, 255, 255, 0.85)',
                   margin: '0 0 20px 0',
                   textShadow: '0 2px 10px rgba(0, 0, 0, 0.4)'
                 }}
@@ -272,7 +268,7 @@ export default function HeroSlider({ onOpenContact }) {
               onClick={() => onOpenContact && onOpenContact('Hero Consultation')}
               className="btn-primary"
               style={{
-                padding: '14px 28px',
+                padding: '13px 26px',
                 fontSize: '0.94rem'
               }}
             >
@@ -286,7 +282,7 @@ export default function HeroSlider({ onOpenContact }) {
         <div
           style={{
             position: 'absolute',
-            bottom: '24px',
+            bottom: '20px',
             left: '50%',
             transform: 'translateX(-50%)',
             display: 'flex',
@@ -319,19 +315,19 @@ export default function HeroSlider({ onOpenContact }) {
       <style>{`
         @media (max-width: 991px) {
           .hero-banner-container {
-            min-height: 680px !important;
+            min-height: 640px !important;
             height: auto !important;
-            padding-top: 100px !important;
+            padding-top: 90px !important;
           }
           .hero-content-row {
             flex-direction: column !important;
             align-items: flex-start !important;
-            gap: 36px !important;
-            padding: 0 28px 56px 28px !important;
+            gap: 28px !important;
+            padding: 0 clamp(16px, 4vw, 28px) 50px clamp(16px, 4vw, 28px) !important;
           }
           .hero-grid-decor {
-            width: 360px !important;
-            height: 315px !important;
+            width: 320px !important;
+            height: 280px !important;
             opacity: 0.55 !important;
           }
           .hero-right-col {
@@ -340,17 +336,18 @@ export default function HeroSlider({ onOpenContact }) {
         }
         @media (max-width: 640px) {
           .hero-banner-container {
-            min-height: 600px !important;
-            border-radius: 18px !important;
+            min-height: 560px !important;
+            border-radius: 16px !important;
+            padding-top: 80px !important;
           }
           .hero-content-row {
-            padding: 0 20px 48px 20px !important;
-            gap: 28px !important;
+            padding: 0 16px 44px 16px !important;
+            gap: 22px !important;
           }
           .hero-grid-decor {
-            width: 280px !important;
-            height: 245px !important;
-            opacity: 0.4 !important;
+            width: 220px !important;
+            height: 190px !important;
+            opacity: 0.35 !important;
           }
         }
       `}</style>

@@ -63,8 +63,8 @@ export default function ContactModal({ isOpen, onClose, initialInterest = 'Gener
             maxWidth: '680px',
             backgroundColor: '#ffffff',
             border: '1px solid rgba(0, 0, 0, 0.1)',
-            borderRadius: '28px',
-            padding: '40px',
+            borderRadius: '24px',
+            padding: 'clamp(22px, 4vw, 38px)',
             boxShadow: '0 24px 70px rgba(0, 0, 0, 0.2)',
             maxHeight: '90vh',
             overflowY: 'auto'
@@ -73,14 +73,15 @@ export default function ContactModal({ isOpen, onClose, initialInterest = 'Gener
           {/* Close Button */}
           <button
             onClick={onClose}
+            aria-label="Close modal"
             style={{
               position: 'absolute',
-              top: '24px',
-              right: '24px',
-              width: '40px',
-              height: '40px',
+              top: '18px',
+              right: '18px',
+              width: '38px',
+              height: '38px',
               borderRadius: '50%',
-              backgroundColor: 'rgba(0, 0, 0, 0.05)',
+              backgroundColor: 'rgba(0, 0, 0, 0.06)',
               border: '1px solid rgba(0, 0, 0, 0.08)',
               color: '#121512',
               display: 'flex',
@@ -213,9 +214,11 @@ export default function ContactModal({ isOpen, onClose, initialInterest = 'Gener
                         outline: 'none'
                       }}
                     >
-                      <option value="Horse Rugs & Blankets Bulk Order">Horse Rugs & Blankets Bulk Order</option>
+                      <option value="Rugs & Blankets Bulk Order">Rugs & Blankets Bulk Order</option>
+                      <option value="Halters Bulk Order">Halters Bulk Order</option>
+                      <option value="Horse Boots Bulk Order">Horse Boots Bulk Order</option>
                       <option value="Equestrian Bags & Gear Carriers">Equestrian Bags & Gear Carriers</option>
-                      <option value="Halters, Lead Ropes & Saddle Pads">Halters, Lead Ropes & Saddle Pads</option>
+                      <option value="Saddle Pads Bulk Order">Saddle Pads Bulk Order</option>
                       <option value="Custom OEM & Private Label Sampling">Custom OEM & Private Label Sampling</option>
                       <option value="Worldwide Export & Distribution Partnership">Worldwide Export & Distribution Partnership</option>
                       <option value="General Wholesale Inquiry">General Wholesale Inquiry</option>

@@ -38,7 +38,6 @@ export default function App() {
       <main style={{ flex: 1, backgroundColor: '#ffffff' }}>
         <Routes>
           <Route path="/" element={<Home onOpenContact={handleOpenContact} />} />
-          <Route path="/about-us" element={<AboutUs onOpenContact={handleOpenContact} />} />
           <Route path="/our-equipments" element={<OurEquipments onOpenContact={handleOpenContact} />} />
           <Route path="/equipments" element={<OurEquipments onOpenContact={handleOpenContact} />} />
           <Route path="/certifications" element={<Certifications onOpenContact={handleOpenContact} />} />

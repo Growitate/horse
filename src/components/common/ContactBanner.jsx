@@ -41,7 +41,7 @@ export default function ContactBanner({ onOpenContact }) {
             }}
           />
 
-          {/* Top-Right Rotating Agency Stamp Badge */}
+          {/* Top-Right Rotating Vicron Brand Stamp Badge */}
           <div
             style={{
               position: 'absolute',
@@ -57,28 +57,16 @@ export default function ContactBanner({ onOpenContact }) {
             }}
             className="contact-rotating-stamp"
           >
-            {/* Rotating Circular Text */}
+            {/* Revolving Brand Logo - Same White Color as Badge */}
             <img
-              src="/assets/H3krHVPuwquXZERbYZl2CuJuDqM.svg"
-              alt="Award Winning Agency Since 2022"
+              src="/assets/vicron-logo-white.png"
+              alt="Vicron Overseas Revolving Logo"
               className="spin-badge-anim"
               style={{
                 width: '100%',
                 height: '100%',
                 objectFit: 'contain',
-                filter: 'drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4))'
-              }}
-            />
-            {/* Center Emblem */}
-            <img
-              src="/assets/ZI3ASkn0aIHMXM6OwTWd0WWPsWk.svg"
-              alt="Vicron Emblem"
-              style={{
-                position: 'absolute',
-                width: '38px',
-                height: '38px',
-                objectFit: 'contain',
-                filter: 'drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4))'
+                filter: 'drop-shadow(0 4px 16px rgba(0, 0, 0, 0.25))'
               }}
             />
           </div>

@@ -7,24 +7,27 @@ const offerItems = [
     id: 'horse-rugs-line',
     title: 'Horse Rugs & Blankets',
     description: '600D to 1680D waterproof ripstop turnouts, Swedish combo models, and diamond-quilted stable blankets.',
-    image: '/assets/mVk72vGCxYMEE6DlQ8dEMeRNzk.jpg',
-    fallbackImage: '/assets/5tsax3DVGOg1bS6OLFBkLDi9IMs.jpg',
+    image: '/assets/VOTR-20261.jpg',
+    fallbackImage: '/assets/VOTR#20261.JPG',
+    objectPosition: 'center 15%',
     link: '/our-equipments'
   },
   {
     id: 'equestrian-bags-line',
     title: 'Equestrian Bags & Luggage',
     description: 'Heavy 16 Ozs canvas bridle bags, hardtop grooming totes, and partitioned tall boot & helmet carriers.',
-    image: '/assets/0PCVbIgf8TZaCSfnH5abcHXwBrQ.jpg',
-    fallbackImage: '/assets/ua8PmY2uSGnbCCmQ7kThzMcs.jpg',
+    image: '/assets/VOBB-6001.png',
+    fallbackImage: '/assets/VOBB#6001.png',
+    objectPosition: 'center center',
     link: '/our-equipments'
   },
   {
     id: 'halters-saddle-pads-line',
     title: 'Halters & Saddle Pads',
     description: 'Anti-chafe neoprene/raccine padded halters with coated hardware and luxury satin/velvet saddle pads.',
-    image: '/assets/Sl1DbXKUJu5hYnQyw0HM8guBD7M.jpg',
-    fallbackImage: '/assets/IfpDJpWkt0oPmnugDWxTBkP4HTI.jpg',
+    image: '/assets/VOSP-5003.png',
+    fallbackImage: '/assets/VOSP#5003.png',
+    objectPosition: 'center 30%',
     link: '/our-equipments'
   }
 ];
@@ -166,9 +169,10 @@ export default function WhatWeOffer({ onOpenContact }) {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: '28px'
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
+            gap: 'clamp(20px, 3vw, 28px)'
           }}
+          className="what-we-offer-grid"
         >
           {offerItems.map((item) => (
             <div
@@ -178,7 +182,7 @@ export default function WhatWeOffer({ onOpenContact }) {
               style={{
                 display: 'block',
                 position: 'relative',
-                height: '460px',
+                height: 'clamp(380px, 48vw, 460px)',
                 borderRadius: '24px',
                 overflow: 'hidden',
                 textDecoration: 'none',
@@ -207,7 +211,7 @@ export default function WhatWeOffer({ onOpenContact }) {
                     width: '100%',
                     height: '100%',
                     objectFit: 'cover',
-                    objectPosition: 'center',
+                    objectPosition: item.objectPosition || 'center',
                     transition: 'transform 0.65s cubic-bezier(0.16, 1, 0.3, 1)'
                   }}
                   className="card-image-zoom"
@@ -218,10 +222,10 @@ export default function WhatWeOffer({ onOpenContact }) {
               <div
                 style={{
                   position: 'absolute',
-                  top: '20px',
-                  right: '20px',
-                  width: '44px',
-                  height: '44px',
+                  top: '18px',
+                  right: '18px',
+                  width: '42px',
+                  height: '42px',
                   borderRadius: '50%',
                   backgroundColor: 'rgba(255, 255, 255, 0.88)',
                   backdropFilter: 'blur(8px)',
@@ -245,7 +249,7 @@ export default function WhatWeOffer({ onOpenContact }) {
                   left: 0,
                   right: 0,
                   zIndex: 4,
-                  padding: '44px 28px 26px',
+                  padding: 'clamp(28px, 4vw, 44px) clamp(20px, 3vw, 28px) clamp(20px, 3vw, 26px)',
                   background:
                     'linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(18, 21, 18, 0.6) 40%, rgba(18, 21, 18, 0.94) 100%)',
                   display: 'flex',
@@ -255,7 +259,7 @@ export default function WhatWeOffer({ onOpenContact }) {
               >
                 <h3
                   style={{
-                    fontSize: 'clamp(1.25rem, 2vw, 1.45rem)',
+                    fontSize: 'clamp(1.2rem, 2vw, 1.45rem)',
                     fontWeight: '800',
                     color: '#ffffff',
                     marginBottom: '8px',
@@ -268,7 +272,7 @@ export default function WhatWeOffer({ onOpenContact }) {
                 <p
                   style={{
                     color: 'rgba(255, 255, 255, 0.84)',
-                    fontSize: '0.9rem',
+                    fontSize: 'clamp(0.85rem, 1.1vw, 0.9rem)',
                     lineHeight: 1.48,
                     maxWidth: '96%'
                   }}

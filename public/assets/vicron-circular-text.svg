@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <path id="textCircle" d="M 100, 100 m -76, 0 a 76,76 0 1,1 152,0 a 76,76 0 1,1 -152,0" />
+  </defs>
+  <style>
+    .badge-text {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      fill: #f5bd47;
+      text-transform: uppercase;
+    }
+  </style>
+  <text class="badge-text">
+    <textPath href="#textCircle" startOffset="0%">
+      VICRON OVERSEAS  •  YOUR HORSE, OUR DESIGN  •
+    </textPath>
+  </text>
+</svg>

@@ -10,9 +10,12 @@ const showcaseServices = [
     counter: '01/04',
     title: 'Turnout & Stable Horse Rugs',
     shortDescription: 'Heavy-duty 1680D/1200D/600D waterproof ripstop turnouts, Swedish combo models, and diamond-quilted stable blankets with thermal polyfills.',
-    thumbnail: '/assets/psFs8JhuD4zbZiVE0L0Qx3mT5w.jpg',
-    featuredImage: '/assets/bvBMvfybVKQl5nDctMwSGRjZr4.jpg',
-    link: '/our-equipments'
+    thumbnail: '/assets/VOTR-20263.jpg',
+    fallbackThumbnail: '/assets/VOTR#20263.JPG',
+    featuredImage: '/assets/VOTR-20263.jpg',
+    fallbackFeaturedImage: '/assets/VOTR#20263.JPG',
+    objectPosition: 'center 35%',
+    link: '/our-equipments?category=Horse+Rugs+%26+Blankets'
   },
   {
     id: 'equestrian-bags-luggage',
@@ -20,9 +23,12 @@ const showcaseServices = [
     counter: '02/04',
     title: 'Equestrian Bags & Gear Carriers',
     shortDescription: 'Structured hardtop grooming totes, fur-lined canvas bridle bags, tall boot carriers, and hanging stable organizers engineered for durability.',
-    thumbnail: '/assets/nCi45n7UHPvH9pAijSiosvWE.jpg',
-    featuredImage: '/assets/nCi45n7UHPvH9pAijSiosvWE.jpg',
-    link: '/our-equipments'
+    thumbnail: '/assets/VOBB-6001.png',
+    fallbackThumbnail: '/assets/VOBB#6001.png',
+    featuredImage: '/assets/VOBB-6001.png',
+    fallbackFeaturedImage: '/assets/VOBB#6001.png',
+    objectPosition: 'center center',
+    link: '/our-equipments?category=Equestrian+Bags'
   },
   {
     id: 'halters-lead-ropes',
@@ -30,9 +36,12 @@ const showcaseServices = [
     counter: '03/04',
     title: 'Ergonomic Halters & Lead Ropes',
     shortDescription: 'High-tensile PP webbing halters with anti-chafe neoprene and raccine padding, paired with rose gold, nickel, and matte coated hardware.',
-    thumbnail: '/assets/EaaA256ZAtduhO7ZyG75n4qFOc.jpg',
-    featuredImage: '/assets/EaaA256ZAtduhO7ZyG75n4qFOc.jpg',
-    link: '/our-equipments'
+    thumbnail: '/assets/VO-HL20001.jpg',
+    fallbackThumbnail: '/assets/VO-HL20001.jpg',
+    featuredImage: '/assets/VO-HL20001.jpg',
+    fallbackFeaturedImage: '/assets/VO-HL20001.jpg',
+    objectPosition: 'center center',
+    link: '/our-equipments?category=Halters+%26+Lead+Ropes'
   },
   {
     id: 'luxury-saddle-pads',
@@ -40,9 +49,12 @@ const showcaseServices = [
     counter: '04/04',
     title: 'Luxury & Performance Saddle Pads',
     shortDescription: 'Satin crystal crown pads, heavy cotton drill pads, faux fur collar glitter pads, and anti-slip silicone grip pads with moisture air-mesh.',
-    thumbnail: '/assets/0xWwzHloTO5vc2EWLdpfOBcx4.jpg',
-    featuredImage: '/assets/0xWwzHloTO5vc2EWLdpfOBcx4.jpg',
-    link: '/our-equipments'
+    thumbnail: '/assets/VOSP-5001.png',
+    fallbackThumbnail: '/assets/VOSP#5001.png',
+    featuredImage: '/assets/VOSP-5001.png',
+    fallbackFeaturedImage: '/assets/VOSP#5001.png',
+    objectPosition: 'center center',
+    link: '/our-equipments?category=Saddle+Pads'
   }
 ];
 
@@ -72,10 +84,11 @@ export default function ServicesShowcase({ onOpenContact }) {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
-            gap: 'clamp(36px, 5vw, 64px)',
+            gridTemplateColumns: 'minmax(300px, 1fr) 1.15fr',
+            gap: 'clamp(32px, 5vw, 64px)',
             alignItems: 'stretch'
           }}
+          className="services-showcase-grid"
         >
           {/* LEFT COLUMN */}
           <div
@@ -129,7 +142,7 @@ export default function ServicesShowcase({ onOpenContact }) {
               {/* Headline */}
               <h2
                 style={{
-                  fontSize: 'clamp(2.4rem, 4.2vw, 3.5rem)',
+                  fontSize: 'clamp(2.2rem, 4vw, 3.5rem)',
                   fontWeight: '800',
                   lineHeight: 1.12,
                   letterSpacing: '-0.025em',
@@ -145,10 +158,10 @@ export default function ServicesShowcase({ onOpenContact }) {
               <p
                 style={{
                   color: '#575758',
-                  fontSize: '1.02rem',
+                  fontSize: '1rem',
                   lineHeight: 1.6,
                   maxWidth: '490px',
-                  marginBottom: '32px'
+                  marginBottom: '28px'
                 }}
               >
                 We partner with international brands, wholesalers, and tack retailers to engineer world-class horse rugs, bags, halters, and saddle pads from our 7,000+ sq. metre facility in Kanpur, India.
@@ -160,8 +173,8 @@ export default function ServicesShowcase({ onOpenContact }) {
                   display: 'flex',
                   alignItems: 'center',
                   flexWrap: 'wrap',
-                  gap: '14px',
-                  marginBottom: '48px'
+                  gap: '12px',
+                  marginBottom: '36px'
                 }}
               >
                 <Link
@@ -170,12 +183,12 @@ export default function ServicesShowcase({ onOpenContact }) {
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '8px',
-                    padding: '14px 28px',
+                    padding: '13px 26px',
                     backgroundColor: '#111111',
                     color: '#ffffff',
                     borderRadius: '9999px',
                     fontWeight: '700',
-                    fontSize: '0.94rem',
+                    fontSize: '0.92rem',
                     boxShadow: '0 4px 14px rgba(0, 0, 0, 0.1)',
                     transition: 'all 0.25s ease',
                     textDecoration: 'none'
@@ -199,12 +212,12 @@ export default function ServicesShowcase({ onOpenContact }) {
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '8px',
-                    padding: '14px 28px',
+                    padding: '13px 26px',
                     backgroundColor: '#ffcb66',
                     color: '#111111',
                     borderRadius: '9999px',
                     fontWeight: '700',
-                    fontSize: '0.94rem',
+                    fontSize: '0.92rem',
                     cursor: 'pointer',
                     border: 'none',
                     boxShadow: '0 4px 14px rgba(255, 203, 102, 0.35)',
@@ -232,7 +245,7 @@ export default function ServicesShowcase({ onOpenContact }) {
                 zIndex: 2,
                 display: 'grid',
                 gridTemplateColumns: 'repeat(4, 1fr)',
-                gap: '12px',
+                gap: 'clamp(8px, 1.5vw, 12px)',
                 marginTop: 'auto'
               }}
             >
@@ -246,7 +259,7 @@ export default function ServicesShowcase({ onOpenContact }) {
                       display: 'flex',
                       flexDirection: 'column',
                       alignItems: 'flex-start',
-                      gap: '8px',
+                      gap: '6px',
                       background: 'none',
                       border: 'none',
                       padding: 0,
@@ -257,7 +270,7 @@ export default function ServicesShowcase({ onOpenContact }) {
                   >
                     <span
                       style={{
-                        fontSize: '0.85rem',
+                        fontSize: '0.82rem',
                         fontWeight: '600',
                         color: isSelected ? '#111111' : '#888888',
                         paddingLeft: '2px',
@@ -270,9 +283,10 @@ export default function ServicesShowcase({ onOpenContact }) {
                       style={{
                         width: '100%',
                         aspectRatio: '1/1',
-                        borderRadius: '16px',
+                        borderRadius: '14px',
                         overflow: 'hidden',
                         position: 'relative',
+                        backgroundColor: '#f5f5f5',
                         border: isSelected ? '2px solid #111111' : '2px solid transparent',
                         boxShadow: isSelected
                           ? '0 6px 16px rgba(0, 0, 0, 0.18)'
@@ -280,26 +294,20 @@ export default function ServicesShowcase({ onOpenContact }) {
                         transform: isSelected ? 'scale(1.03)' : 'scale(1)',
                         transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)'
                       }}
-                      onMouseEnter={(e) => {
-                        if (!isSelected) {
-                          e.currentTarget.style.transform = 'scale(1.02)';
-                          e.currentTarget.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.12)';
-                        }
-                      }}
-                      onMouseLeave={(e) => {
-                        if (!isSelected) {
-                          e.currentTarget.style.transform = 'scale(1)';
-                          e.currentTarget.style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.06)';
-                        }
-                      }}
                     >
                       <img
                         src={item.thumbnail}
                         alt={item.title}
+                        onError={(e) => {
+                          if (item.fallbackThumbnail && e.target.src !== item.fallbackThumbnail) {
+                            e.target.src = item.fallbackThumbnail;
+                          }
+                        }}
                         style={{
                           width: '100%',
                           height: '100%',
                           objectFit: 'cover',
+                          objectPosition: item.objectPosition || 'center',
                           filter: isSelected ? 'grayscale(0%)' : 'grayscale(10%)',
                           transition: 'filter 0.25s ease'
                         }}
@@ -317,11 +325,12 @@ export default function ServicesShowcase({ onOpenContact }) {
               position: 'relative',
               borderRadius: '24px',
               overflow: 'hidden',
-              height: '580px',
-              minHeight: '520px',
+              height: 'clamp(420px, 55vw, 580px)',
+              minHeight: '400px',
               backgroundColor: '#1b1b1b',
               boxShadow: '0 20px 48px rgba(0, 0, 0, 0.1)'
             }}
+            className="services-featured-card"
           >
             {/* Background Image with Crossfade Animation */}
             <AnimatePresence mode="wait">
@@ -329,6 +338,11 @@ export default function ServicesShowcase({ onOpenContact }) {
                 key={activeService.id}
                 src={activeService.featuredImage}
                 alt={activeService.title}
+                onError={(e) => {
+                  if (activeService.fallbackFeaturedImage && e.target.src !== activeService.fallbackFeaturedImage) {
+                    e.target.src = activeService.fallbackFeaturedImage;
+                  }
+                }}
                 initial={{ opacity: 0, scale: 1.04 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.98 }}
@@ -339,7 +353,7 @@ export default function ServicesShowcase({ onOpenContact }) {
                   width: '100%',
                   height: '100%',
                   objectFit: 'cover',
-                  objectPosition: 'center'
+                  objectPosition: activeService.objectPosition || 'center'
                 }}
               />
             </AnimatePresence>
@@ -358,16 +372,17 @@ export default function ServicesShowcase({ onOpenContact }) {
             <div
               style={{
                 position: 'absolute',
-                top: '24px',
-                right: '24px',
-                width: '128px',
-                height: '128px',
+                top: 'clamp(14px, 2.5vw, 24px)',
+                right: 'clamp(14px, 2.5vw, 24px)',
+                width: 'clamp(90px, 12vw, 128px)',
+                height: 'clamp(90px, 12vw, 128px)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 zIndex: 10,
                 pointerEvents: 'none'
               }}
+              className="services-stamp-badge"
             >
               {/* Rotating Circular Text SVG */}
               <svg
@@ -398,15 +413,16 @@ export default function ServicesShowcase({ onOpenContact }) {
                 </text>
               </svg>
 
-              {/* Center 3D Wireframe Spiral Icon */}
+              {/* Center Vicron Brand Logo Emblem */}
               <img
-                src="/assets/ZI3ASkn0aIHMXM6OwTWd0WWPsWk.svg"
-                alt="Vicron Emblem"
+                src="/assets/vicron-logo-white.png"
+                alt="Vicron Overseas Emblem"
                 style={{
-                  width: '36px',
-                  height: '42px',
-                  filter: 'drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4))',
-                  opacity: 0.92
+                  width: '42%',
+                  height: '42%',
+                  objectFit: 'contain',
+                  filter: 'drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5))',
+                  opacity: 0.96
                 }}
               />
             </div>
@@ -415,13 +431,13 @@ export default function ServicesShowcase({ onOpenContact }) {
             <div
               style={{
                 position: 'absolute',
-                bottom: '18px',
-                left: '18px',
-                right: '18px',
+                bottom: 'clamp(12px, 2vw, 18px)',
+                left: 'clamp(12px, 2vw, 18px)',
+                right: 'clamp(12px, 2vw, 18px)',
                 zIndex: 10,
                 backgroundColor: '#ffffff',
-                borderRadius: '18px',
-                padding: '24px 28px',
+                borderRadius: '16px',
+                padding: 'clamp(16px, 3vw, 24px) clamp(18px, 3.5vw, 28px)',
                 boxShadow: '0 12px 36px rgba(0, 0, 0, 0.12)'
               }}
             >
@@ -435,10 +451,10 @@ export default function ServicesShowcase({ onOpenContact }) {
                 >
                   <h3
                     style={{
-                      fontSize: 'clamp(1.25rem, 2vw, 1.5rem)',
+                      fontSize: 'clamp(1.15rem, 2vw, 1.45rem)',
                       fontWeight: '800',
                       color: '#111111',
-                      marginBottom: '8px',
+                      marginBottom: '6px',
                       letterSpacing: '-0.02em'
                     }}
                   >
@@ -447,9 +463,9 @@ export default function ServicesShowcase({ onOpenContact }) {
                   <p
                     style={{
                       color: '#575758',
-                      fontSize: '0.92rem',
-                      lineHeight: 1.55,
-                      marginBottom: '20px'
+                      fontSize: 'clamp(0.85rem, 1.1vw, 0.92rem)',
+                      lineHeight: 1.5,
+                      marginBottom: '16px'
                     }}
                   >
                     {activeService.shortDescription}
@@ -457,13 +473,13 @@ export default function ServicesShowcase({ onOpenContact }) {
                 </motion.div>
               </AnimatePresence>
 
-              {/* Bottom Row with "Learn More" link and "< 01/04 >" slider controls */}
+              {/* Bottom Row with "Inquire Now" link and "< 01/04 >" slider controls */}
               <div
                 style={{
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
-                  paddingTop: '6px'
+                  paddingTop: '4px'
                 }}
               >
                 <button
@@ -473,7 +489,7 @@ export default function ServicesShowcase({ onOpenContact }) {
                     alignItems: 'center',
                     gap: '6px',
                     color: '#111111',
-                    fontSize: '0.95rem',
+                    fontSize: '0.92rem',
                     fontWeight: '700',
                     background: 'none',
                     border: 'none',
@@ -524,10 +540,10 @@ export default function ServicesShowcase({ onOpenContact }) {
 
                   <span
                     style={{
-                      fontSize: '0.88rem',
+                      fontSize: '0.86rem',
                       fontWeight: '600',
                       color: '#666666',
-                      padding: '0 6px',
+                      padding: '0 4px',
                       letterSpacing: '0.04em'
                     }}
                   >
@@ -568,7 +584,7 @@ export default function ServicesShowcase({ onOpenContact }) {
         </div>
       </div>
 
-      {/* Keyframe animation for spinning agency badge */}
+      {/* Responsive Styles & Animation */}
       <style>{`
         @keyframes spinAgencyBadge {
           from {
@@ -576,6 +592,20 @@ export default function ServicesShowcase({ onOpenContact }) {
           }
           to {
             transform: rotate(360deg);
+          }
+        }
+        @media (max-width: 960px) {
+          .services-showcase-grid {
+            grid-template-columns: 1fr !important;
+            gap: 40px !important;
+          }
+          .services-featured-card {
+            min-height: 440px !important;
+          }
+        }
+        @media (max-width: 580px) {
+          .services-featured-card {
+            min-height: 380px !important;
           }
         }
       `}</style>

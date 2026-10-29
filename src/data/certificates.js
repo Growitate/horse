@@ -1,5 +1,38 @@
 export const certificatesData = [
   {
+    id: 'iso-9001-certificate',
+    shortTitle: 'ISO 9001:2015 Certificate',
+    title: 'ISO 9001:2015 Management System Certificate',
+    category: 'Quality Management Systems',
+    badge: 'ISO 9001:2015 Certified',
+    regNumberLabel: 'Certificate Number',
+    regNumber: 'E20260244186',
+    authority: 'Royal Assessments Pvt. Ltd. (RAPL)',
+    accreditation: 'EGAC Accredited (CAB# 119012) & IAF Member',
+    entityName: 'VICRON OVERSEAS',
+    dateOfIssue: '17/02/2026',
+    validity: 'Valid Until 16/02/2029',
+    registeredAddress: 'Pooja Medical Store, 128/2/102A, 100 Feet Road, Yashoda Nagar, Kanpur Nagar, Uttar Pradesh - 208011, India',
+    verificationUrl: 'https://www.royalapl.com',
+    summary: 'Official ISO 9001:2015 Quality Management Systems certification issued by RAPL (Accredited by EGAC & IAF) certifying Vicron Overseas for the manufacturing of leather and non-leather (synthetics, nylon) equestrian equipment.',
+    pdfUrl: '/certificates/iso-9001-certificate.pdf',
+    pages: [
+      {
+        pageNumber: 1,
+        title: 'ISO 9001:2015 Quality Management System Certificate',
+        imageUrl: '/certificates/iso-9001-page-1.jpg'
+      }
+    ],
+    highlights: [
+      { label: 'Quality Standard', value: 'ISO 9001:2015' },
+      { label: 'Global Accreditation', value: 'EGAC & IAF Member' },
+      { label: 'Certification Body', value: 'Royal Assessments (RAPL)' },
+      { label: 'Activity Scope', value: 'Equestrian Equipment Mfg.' },
+      { label: 'CAB Number', value: 'CAB# 119012' },
+      { label: 'Verification', value: 'royalapl.com / iafcertsearch.org' }
+    ]
+  },
+  {
     id: 'iec-certificate',
     shortTitle: 'IEC Code (Export License)',
     title: 'Importer-Exporter Code (IEC) Certificate',

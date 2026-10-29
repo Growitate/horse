@@ -22,38 +22,38 @@ export default function ContactUs() {
   return (
     <div style={{ paddingTop: '110px', backgroundColor: '#ffffff' }}>
       {/* Header */}
-      <section style={{ padding: '60px 24px 40px', textAlign: 'center', backgroundColor: '#ffffff' }}>
+      <section style={{ padding: 'clamp(40px, 6vw, 60px) 16px 30px', textAlign: 'center', backgroundColor: '#ffffff' }}>
         <div className="container" style={{ maxWidth: '840px' }}>
           <div className="badge" style={{ marginBottom: '16px' }}>
             <span className="badge-dot" />
             <span>Global Export & Manufacturing Desk</span>
           </div>
-          <h1 style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', marginBottom: '18px', color: 'var(--text-main)' }}>
+          <h1 style={{ fontSize: 'clamp(2.3rem, 5vw, 4rem)', marginBottom: '18px', color: 'var(--text-main)', lineHeight: 1.15 }}>
             Get in Touch With Vicron Overseas
           </h1>
-          <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem', lineHeight: 1.6 }}>
+          <p style={{ color: 'var(--text-muted)', fontSize: 'clamp(0.95rem, 1.2vw, 1.1rem)', lineHeight: 1.6 }}>
             Whether you are inquiring about horse rug bulk production, private label sampling, custom equestrian bags, or international export shipping, our export team in Kanpur, India is ready to assist you.
           </p>
         </div>
       </section>
 
       {/* Main Content: Info Cards + Form */}
-      <section className="section-padding" style={{ paddingTop: '20px', backgroundColor: '#ffffff' }}>
+      <section className="section-padding" style={{ paddingTop: '10px', backgroundColor: '#ffffff' }}>
         <div className="container">
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-              gap: '48px',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
+              gap: 'clamp(28px, 4vw, 48px)',
               alignItems: 'start'
             }}
           >
             {/* Left: Contact Info & Hours */}
             <div>
-              <h2 style={{ fontSize: '2rem', marginBottom: '24px', color: 'var(--text-main)' }}>
+              <h2 style={{ fontSize: 'clamp(1.6rem, 2.5vw, 2rem)', marginBottom: '18px', color: 'var(--text-main)' }}>
                 Manufacturing & Export Desk
               </h2>
-              <p style={{ color: 'var(--text-muted)', fontSize: '1.02rem', lineHeight: 1.7, marginBottom: '32px' }}>
+              <p style={{ color: 'var(--text-muted)', fontSize: '0.98rem', lineHeight: 1.65, marginBottom: '28px' }}>
                 Our 7,000+ sq. metre manufacturing facility and export headquarters are located in the historic equestrian manufacturing hub of Kanpur, Uttar Pradesh, India.
               </p>
 
@@ -79,10 +79,15 @@ export default function ContactUs() {
                     <MapPin size={22} />
                   </div>
                   <div>
-                    <h4 style={{ fontSize: '1.1rem', color: 'var(--text-main)', marginBottom: '4px' }}>Factory & Office Location</h4>
-                    <p style={{ color: 'var(--text-muted)', fontSize: '0.92rem', lineHeight: 1.5 }}>
-                      {siteConfig.address}
-                    </p>
+                    <h4 style={{ fontSize: '1.1rem', color: 'var(--text-main)', marginBottom: '6px' }}>Factory & Office Location</h4>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', color: 'var(--text-muted)', fontSize: '0.92rem', lineHeight: 1.5 }}>
+                      <p style={{ margin: 0 }}>
+                        <strong style={{ color: 'var(--text-main)' }}>Office Address:</strong> {siteConfig.officeAddress}
+                      </p>
+                      <p style={{ margin: 0 }}>
+                        <strong style={{ color: 'var(--text-main)' }}>Works Address:</strong> {siteConfig.worksAddress}
+                      </p>
+                    </div>
                   </div>
                 </div>
 
@@ -109,11 +114,8 @@ export default function ContactUs() {
                   <div>
                     <h4 style={{ fontSize: '1.1rem', color: 'var(--text-main)', marginBottom: '4px' }}>Phone / WhatsApp Support</h4>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                      <a href={`tel:${siteConfig.phone}`} style={{ color: 'var(--text-muted)', fontSize: '0.92rem' }}>
+                      <a href={`tel:${siteConfig.phone.replace(/\s+/g, '')}`} style={{ color: 'var(--text-muted)', fontSize: '0.92rem' }}>
                         {siteConfig.phone}
-                      </a>
-                      <a href={`tel:${siteConfig.secondaryPhone}`} style={{ color: 'var(--text-muted)', fontSize: '0.92rem' }}>
-                        {siteConfig.secondaryPhone}
                       </a>
                     </div>
                   </div>
@@ -144,9 +146,6 @@ export default function ContactUs() {
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                       <a href={`mailto:${siteConfig.email}`} style={{ color: 'var(--text-muted)', fontSize: '0.92rem' }}>
                         {siteConfig.email}
-                      </a>
-                      <a href={`mailto:${siteConfig.secondaryEmail}`} style={{ color: 'var(--text-muted)', fontSize: '0.92rem' }}>
-                        {siteConfig.secondaryEmail}
                       </a>
                     </div>
                   </div>
@@ -188,7 +187,7 @@ export default function ContactUs() {
                 backgroundColor: '#ffffff',
                 border: '1px solid rgba(0, 0, 0, 0.08)',
                 borderRadius: '28px',
-                padding: '40px',
+                padding: 'clamp(22px, 4vw, 40px)',
                 boxShadow: '0 20px 50px rgba(0, 0, 0, 0.06)'
               }}
             >
@@ -364,10 +363,10 @@ export default function ContactUs() {
                           fontSize: '0.95rem'
                         }}
                       >
-                        <option value="Horse Rugs & Blankets Bulk Order">Horse Rugs & Blankets Bulk Order</option>
+                        <option value="Halters Bulk Order">Halters Bulk Order</option>
+                        <option value="Horse Boots Bulk Order">Horse Boots Bulk Order</option>
                         <option value="Equestrian Bags & Luggage Inquiry">Equestrian Bags & Luggage Inquiry</option>
-                        <option value="Halters, Lead Ropes & Saddle Pads">Halters, Lead Ropes & Saddle Pads</option>
-                        <option value="Horse Protective Boots & Bandages">Horse Protective Boots & Bandages</option>
+                        <option value="Saddle Pads Bulk Order">Saddle Pads Bulk Order</option>
                         <option value="Custom OEM & Private Label Sampling">Custom OEM & Private Label Sampling</option>
                         <option value="Worldwide Export & Distribution Partnership">Worldwide Export & Distribution Partnership</option>
                       </select>

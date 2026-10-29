@@ -15,6 +15,7 @@ import { certificatesData } from '../data/certificates';
 
 export default function Certifications() {
   const [activePageMap, setActivePageMap] = useState({
+    'iso-9001-certificate': 0,
     'iec-certificate': 0,
     'udyam-registration': 0,
     'gst-certificate': 0
@@ -122,7 +123,7 @@ export default function Certifications() {
               margin: '0 auto'
             }}
           >
-            Official statutory documents and government export accreditations for <strong>Vicron Overseas</strong>, including our Importer-Exporter Code (DGFT), Udyam MSME Certificate, and GST Registration.
+            Official statutory documents, ISO 9001:2015 Quality Management Systems accreditation (IAF & EGAC), and government export licenses for <strong>Vicron Overseas</strong>, including our Importer-Exporter Code (DGFT), Udyam MSME Registration, and GST Certification.
           </motion.p>
         </div>
       </section>
@@ -484,30 +485,32 @@ export default function Certifications() {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                padding: '12px 20px',
+                padding: '10px 14px',
                 backgroundColor: 'rgba(255, 255, 255, 0.08)',
                 borderRadius: '14px',
                 border: '1px solid rgba(255, 255, 255, 0.15)',
                 color: '#ffffff',
-                marginBottom: '12px'
+                marginBottom: '10px',
+                flexWrap: 'wrap',
+                gap: '8px'
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <span style={{ fontWeight: 700, fontSize: '1rem', color: '#ffcb66' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: '180px' }}>
+                <span style={{ fontWeight: 700, fontSize: 'clamp(0.88rem, 2vw, 1rem)', color: '#ffcb66' }}>
                   {modalCert.title}
                 </span>
-                <span style={{ fontSize: '0.82rem', color: 'rgba(255, 255, 255, 0.7)' }}>
-                  (Page {modalPageIndex + 1} of {modalCert.pages.length})
+                <span style={{ fontSize: '0.80rem', color: 'rgba(255, 255, 255, 0.7)' }}>
+                  (Page {modalPageIndex + 1}/{modalCert.pages.length})
                 </span>
               </div>
 
               {/* Zoom & Action Controls */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <button
                   onClick={() => setZoomLevel(prev => Math.max(0.6, prev - 0.2))}
                   style={{
-                    width: '36px',
-                    height: '36px',
+                    width: '34px',
+                    height: '34px',
                     borderRadius: '8px',
                     backgroundColor: 'rgba(255, 255, 255, 0.12)',
                     color: '#ffffff',
@@ -519,7 +522,7 @@ export default function Certifications() {
                   }}
                   title="Zoom Out"
                 >
-                  <ZoomOut size={16} />
+                  <ZoomOut size={15} />
                 </button>
 
                 <button

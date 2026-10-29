@@ -139,7 +139,7 @@ export default function WhyChooseUs({ className = '' }) {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gridTemplateColumns: 'minmax(300px, 1fr) 1.25fr',
             gap: '20px',
             alignItems: 'stretch'
           }}
@@ -155,7 +155,7 @@ export default function WhyChooseUs({ className = '' }) {
               position: 'relative',
               borderRadius: '24px',
               overflow: 'hidden',
-              minHeight: '480px',
+              minHeight: 'clamp(400px, 50vw, 480px)',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'flex-end',
@@ -183,12 +183,12 @@ export default function WhyChooseUs({ className = '' }) {
             <div
               style={{
                 position: 'absolute',
-                top: '24px',
-                right: '24px',
+                top: '20px',
+                right: '20px',
                 zIndex: 3
               }}
             >
-              <SunburstIcon color="#ffffff" size={32} />
+              <SunburstIcon color="#ffffff" size={30} />
             </div>
 
             {/* Dark Gradient Overlay */}
@@ -206,15 +206,15 @@ export default function WhyChooseUs({ className = '' }) {
               style={{
                 position: 'relative',
                 zIndex: 2,
-                padding: '36px 30px 32px'
+                padding: 'clamp(24px, 4vw, 36px) clamp(20px, 3.5vw, 30px) clamp(22px, 3.5vw, 32px)'
               }}
             >
               <h3
                 style={{
-                  fontSize: '1.45rem',
+                  fontSize: 'clamp(1.25rem, 2vw, 1.45rem)',
                   fontWeight: 700,
                   color: '#ffffff',
-                  marginBottom: '10px',
+                  marginBottom: '8px',
                   letterSpacing: '-0.01em'
                 }}
               >
@@ -222,10 +222,10 @@ export default function WhyChooseUs({ className = '' }) {
               </h3>
               <p
                 style={{
-                  fontSize: '0.90rem',
+                  fontSize: 'clamp(0.85rem, 1.1vw, 0.90rem)',
                   lineHeight: 1.6,
                   color: 'rgba(255, 255, 255, 0.9)',
-                  marginBottom: '20px',
+                  marginBottom: '18px',
                   maxWidth: '96%'
                 }}
               >
@@ -233,20 +233,20 @@ export default function WhyChooseUs({ className = '' }) {
               </p>
               <div>
                 <Link
-                  to="/about-us"
+                  to="/our-equipments"
                   style={{
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '6px',
                     color: '#ffffff',
                     fontWeight: 700,
-                    fontSize: '0.94rem',
+                    fontSize: '0.92rem',
                     transition: 'all 0.25s ease'
                   }}
                   className="more-about-us-link"
                 >
-                  <span>About Our Facility</span>
-                  <ArrowUpRight size={17} />
+                  <span>Explore Products</span>
+                  <ArrowUpRight size={16} />
                 </Link>
               </div>
             </div>
@@ -257,7 +257,7 @@ export default function WhyChooseUs({ className = '' }) {
             style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(2, 1fr)',
-              gap: '18px'
+              gap: '16px'
             }}
             className="why-choose-pillars-grid"
           >
@@ -271,7 +271,7 @@ export default function WhyChooseUs({ className = '' }) {
                 style={{
                   backgroundColor: '#eae7df',
                   borderRadius: '24px',
-                  padding: '28px 24px 26px',
+                  padding: 'clamp(20px, 3vw, 28px) clamp(18px, 2.5vw, 24px)',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
@@ -286,7 +286,7 @@ export default function WhyChooseUs({ className = '' }) {
                     display: 'flex',
                     justifyContent: 'space-between',
                     alignItems: 'flex-start',
-                    marginBottom: '22px'
+                    marginBottom: '18px'
                   }}
                 >
                   <span
@@ -299,17 +299,17 @@ export default function WhyChooseUs({ className = '' }) {
                   >
                     {item.number}
                   </span>
-                  <SunburstIcon color="#5c635b" size={28} />
+                  <SunburstIcon color="#5c635b" size={26} />
                 </div>
 
                 {/* Title & Description */}
                 <div>
                   <h3
                     style={{
-                      fontSize: '1.25rem',
+                      fontSize: 'clamp(1.1rem, 1.6vw, 1.25rem)',
                       fontWeight: 700,
                       color: '#141814',
-                      marginBottom: '10px',
+                      marginBottom: '8px',
                       letterSpacing: '-0.015em'
                     }}
                   >
@@ -317,11 +317,11 @@ export default function WhyChooseUs({ className = '' }) {
                   </h3>
                   <p
                     style={{
-                      fontSize: '0.88rem',
-                      lineHeight: 1.6,
+                      fontSize: 'clamp(0.84rem, 1vw, 0.88rem)',
+                      lineHeight: 1.58,
                       color: '#545c54',
                       margin: 0,
-                      marginBottom: item.link ? '12px' : '0'
+                      marginBottom: item.link ? '10px' : '0'
                     }}
                   >
                     {item.description}
