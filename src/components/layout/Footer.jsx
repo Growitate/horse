@@ -317,16 +317,45 @@ export default function Footer({ onOpenContact }) {
                 justifyContent: 'center'
               }}
             >
-              {/* Revolving Brand Logo */}
-              <img
-                src="/assets/vicron-logo-white.png"
-                alt="Vicron Overseas Revolving Logo"
-                className="spin-badge-anim"
+              {/* Revolving Circular Text SVG */}
+              <svg
+                viewBox="0 0 140 140"
                 style={{
+                  position: 'absolute',
                   width: '100%',
                   height: '100%',
+                  animation: 'spinBadgeSlow 18s linear infinite'
+                }}
+              >
+                <defs>
+                  <path
+                    id="footerCirclePathBadge"
+                    d="M 70, 70 m -50, 0 a 50,50 0 1,1 100,0 a 50,50 0 1,1 -100,0"
+                    fill="none"
+                  />
+                </defs>
+                <text
+                  fill="rgba(255, 255, 255, 0.92)"
+                  fontSize="8.8"
+                  fontWeight="600"
+                  letterSpacing="0.22em"
+                >
+                  <textPath href="#footerCirclePathBadge" startOffset="0%">
+                    ISO 9001:2015 CERTIFIED · VICRON OVERSEAS ·
+                  </textPath>
+                </text>
+              </svg>
+
+              {/* Center Small Vicron Logo Emblem */}
+              <img
+                src="/assets/vicron-logo-white-bold.png"
+                alt="Vicron Overseas Logo"
+                style={{
+                  width: '46%',
+                  height: '46%',
                   objectFit: 'contain',
-                  filter: 'drop-shadow(0 4px 16px rgba(0, 0, 0, 0.4))'
+                  filter: 'drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5))',
+                  opacity: 0.95
                 }}
               />
             </div>
