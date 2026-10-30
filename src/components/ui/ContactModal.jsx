@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, CheckCircle2, Send } from 'lucide-react';
+import { X, CheckCircle2, Send, MessageSquare } from 'lucide-react';
+import { openWhatsAppQuote } from '../../utils/whatsapp';
 
 export default function ContactModal({ isOpen, onClose, initialInterest = 'General Wholesale Inquiry' }) {
   const [formData, setFormData] = useState({
@@ -11,14 +12,13 @@ export default function ContactModal({ isOpen, onClose, initialInterest = 'Gener
     message: ''
   });
   const [submitted, setSubmitted] = useState(false);
+  const [lastWaUrl, setLastWaUrl] = useState('');
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const url = openWhatsAppQuote(formData, 'Export Quote Request');
+    setLastWaUrl(url);
     setSubmitted(true);
-    setTimeout(() => {
-      setSubmitted(false);
-      onClose();
-    }, 3000);
   };
 
   if (!isOpen) return null;
@@ -100,22 +100,48 @@ export default function ContactModal({ isOpen, onClose, initialInterest = 'Gener
                   width: '64px',
                   height: '64px',
                   borderRadius: '50%',
-                  backgroundColor: 'rgba(197, 146, 35, 0.15)',
-                  border: '2px solid var(--accent-gold)',
+                  backgroundColor: 'rgba(37, 211, 102, 0.15)',
+                  border: '2px solid #25D366',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   margin: '0 auto 20px'
                 }}
               >
-                <CheckCircle2 size={36} color="var(--accent-gold)" />
+                <CheckCircle2 size={36} color="#25D366" />
               </div>
               <h3 style={{ fontSize: '1.8rem', marginBottom: '12px', color: 'var(--text-main)' }}>
-                Thank You, {formData.name || 'Valued Partner'}!
+                Opening WhatsApp...
               </h3>
-              <p style={{ color: 'var(--text-muted)', fontSize: '1rem', maxWidth: '420px', margin: '0 auto' }}>
-                Your inquiry has been received. Our export coordinator will contact you within 24 hours with catalog pricing, sampling options, or production lead times.
+              <p style={{ color: 'var(--text-muted)', fontSize: '1rem', maxWidth: '440px', margin: '0 auto 24px' }}>
+                Thank you, {formData.name || 'Valued Partner'}. Your export request has been compiled and redirected directly to our export coordinator on WhatsApp.
               </p>
+
+              <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
+                {lastWaUrl && (
+                  <a
+                    href={lastWaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary"
+                    style={{ padding: '12px 24px', backgroundColor: '#25D366', borderColor: '#25D366' }}
+                  >
+                    <span>Click Here if WhatsApp Did Not Open</span>
+                    <MessageSquare size={16} />
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSubmitted(false);
+                    onClose();
+                  }}
+                  className="btn-secondary"
+                  style={{ padding: '12px 24px' }}
+                >
+                  <span>Close Window</span>
+                </button>
+              </div>
             </div>
           ) : (
             <div>
@@ -248,9 +274,9 @@ export default function ContactModal({ isOpen, onClose, initialInterest = 'Gener
                   />
                 </div>
 
-                <button type="submit" className="btn-primary" style={{ width: '100%', padding: '16px', marginTop: '8px' }}>
-                  <span>Send Export Request</span>
-                  <Send size={16} />
+                <button type="submit" className="btn-primary" style={{ width: '100%', padding: '16px', marginTop: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+                  <span>Submit & Chat on WhatsApp</span>
+                  <MessageSquare size={16} />
                 </button>
               </form>
             </div>

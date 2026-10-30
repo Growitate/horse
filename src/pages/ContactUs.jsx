@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Clock, Send, CheckCircle2 } from 'lucide-react';
+import { Mail, Phone, MapPin, Clock, Send, CheckCircle2, MessageSquare } from 'lucide-react';
 import { siteConfig } from '../data/siteData';
+import { openWhatsAppQuote } from '../utils/whatsapp';
 
 export default function ContactUs() {
   const [formData, setFormData] = useState({
@@ -13,9 +14,12 @@ export default function ContactUs() {
     message: ''
   });
   const [submitted, setSubmitted] = useState(false);
+  const [lastWaUrl, setLastWaUrl] = useState('');
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    const url = openWhatsAppQuote(formData, 'Export Quotation & Samples Request');
+    setLastWaUrl(url);
     setSubmitted(true);
   };
 
@@ -270,28 +274,43 @@ export default function ContactUs() {
                       width: '72px',
                       height: '72px',
                       borderRadius: '50%',
-                      backgroundColor: 'rgba(197, 146, 35, 0.15)',
-                      border: '2px solid var(--accent-gold)',
+                      backgroundColor: 'rgba(37, 211, 102, 0.15)',
+                      border: '2px solid #25D366',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                       margin: '0 auto 24px'
                     }}
                   >
-                    <CheckCircle2 size={40} color="var(--accent-gold)" />
+                    <CheckCircle2 size={40} color="#25D366" />
                   </div>
                   <h3 style={{ fontSize: '2rem', marginBottom: '12px', color: 'var(--text-main)' }}>
-                    Inquiry Sent Successfully!
+                    Opening WhatsApp...
                   </h3>
-                  <p style={{ color: 'var(--text-muted)', fontSize: '1.05rem', lineHeight: 1.6, maxWidth: '440px', margin: '0 auto 28px' }}>
-                    Thank you, {formData.name}. Our export coordinator will review your requirements and reach out within 24 hours with quotations and catalog details.
+                  <p style={{ color: 'var(--text-muted)', fontSize: '1.05rem', lineHeight: 1.6, maxWidth: '460px', margin: '0 auto 28px' }}>
+                    Thank you, {formData.name}. Your export specifications have been compiled and transferred directly to our export desk on WhatsApp.
                   </p>
-                  <button
-                    onClick={() => setSubmitted(false)}
-                    className="btn-secondary"
-                  >
-                    <span>Send Another Inquiry</span>
-                  </button>
+                  <div style={{ display: 'flex', gap: '14px', justifyContent: 'center', flexWrap: 'wrap' }}>
+                    {lastWaUrl && (
+                      <a
+                        href={lastWaUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-primary"
+                        style={{ padding: '14px 28px', backgroundColor: '#25D366', borderColor: '#25D366' }}
+                      >
+                        <span>Click Here if WhatsApp Did Not Open</span>
+                        <MessageSquare size={16} />
+                      </a>
+                    )}
+                    <button
+                      onClick={() => setSubmitted(false)}
+                      className="btn-secondary"
+                      style={{ padding: '14px 28px' }}
+                    >
+                      <span>Send Another Inquiry</span>
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <div>
@@ -470,10 +489,10 @@ export default function ContactUs() {
                     <button
                       type="submit"
                       className="btn-primary"
-                      style={{ width: '100%', padding: '16px', fontSize: '1.02rem', marginTop: '8px' }}
+                      style={{ width: '100%', padding: '16px', fontSize: '1.02rem', marginTop: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
                     >
-                      <span>Submit Export Inquiry</span>
-                      <Send size={16} />
+                      <span>Submit & Chat on WhatsApp</span>
+                      <MessageSquare size={16} />
                     </button>
                   </form>
                 </div>
