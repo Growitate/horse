@@ -257,16 +257,16 @@ export default function Footer({ onOpenContact }) {
         >
           {/* Left: Brand Logo & Mission / Manufacturing Bio */}
           <div style={{ maxWidth: '520px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '16px', marginBottom: '18px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '18px', marginBottom: '18px' }}>
               <img
-                src="/assets/vicron-logo-white.png"
+                src="/assets/vicron-logo-white-bold.png"
                 alt="Vicron Overseas Logo"
                 style={{
-                  height: 'clamp(40px, 5vw, 54px)',
-                  width: 'clamp(40px, 5vw, 54px)',
+                  height: 'clamp(50px, 6vw, 68px)',
+                  width: 'clamp(50px, 6vw, 68px)',
                   objectFit: 'contain',
                   flexShrink: 0,
-                  filter: 'drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6))'
+                  filter: 'drop-shadow(0 2px 10px rgba(0, 0, 0, 0.6))'
                 }}
               />
               <h2
