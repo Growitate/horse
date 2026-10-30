@@ -45,6 +45,23 @@ export default function OurEquipments({ onOpenContact }) {
   };
 
   const [activeCategory, setActiveCategory] = useState(() => normalizeCategory(categoryQuery));
+  const [items, setItems] = useState(equipments);
+
+  useEffect(() => {
+    fetch(`/data/products.json?v=${Date.now()}`)
+      .then((res) => {
+        if (!res.ok) throw new Error('Failed to load products');
+        return res.json();
+      })
+      .then((data) => {
+        if (Array.isArray(data) && data.length > 0) {
+          setItems(data);
+        }
+      })
+      .catch((err) => {
+        console.error('Using local fallback equipment catalog:', err);
+      });
+  }, []);
 
   useEffect(() => {
     const normalized = normalizeCategory(categoryQuery);
@@ -72,7 +89,7 @@ export default function OurEquipments({ onOpenContact }) {
     }
   };
 
-  const filteredEquipments = equipments.filter((item) => {
+  const filteredEquipments = items.filter((item) => {
     if (activeCategory === 'All') return true;
     if (activeCategory === 'Horse Rugs & Blankets') {
       return item.category === 'Horse Rugs & Blankets' || item.category === 'Rugs';

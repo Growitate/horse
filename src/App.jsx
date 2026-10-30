@@ -12,6 +12,7 @@ import ContactUs from './pages/ContactUs';
 import NotFound from './pages/NotFound';
 
 import Certifications from './pages/Certifications';
+import Admin from './pages/Admin';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -44,6 +45,7 @@ export default function App() {
           <Route path="/certificates" element={<Certifications onOpenContact={handleOpenContact} />} />
           <Route path="/contact" element={<ContactUs />} />
           <Route path="/contact-us" element={<ContactUs />} />
+          <Route path="/admin" element={<Admin />} />
           <Route path="/404" element={<NotFound />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
