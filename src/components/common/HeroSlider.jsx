@@ -16,10 +16,10 @@ const slides = [
   {
     id: 2,
     num: "02",
-    badge: "7,000+ SQ. METRE FACILITY",
-    title: "50+ Advanced\nSpecialized Machines",
-    subheading: "Uncompromising Quality & Speed",
-    description: "Combining skilled craftsmanship with cutting-edge fabric cutting and computerized quilting for seamless bulk production.",
+    badge: "BESPOKE OEM & PRIVATE LABEL",
+    title: "Custom OEM &\nPrivate Label Solutions",
+    subheading: "Tailored to Your Brand Specifications",
+    description: "From custom fabric deniers and colorways to precision embroidery, silicone logos, and branded hardware for international labels.",
     image: "/assets/0waKbqeE9ncT9BRDL7gvN6916L8.jpg",
     bgPosition: "center 35%"
   },
