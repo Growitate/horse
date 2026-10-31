@@ -23,6 +23,9 @@ function ScrollToTop() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
+  const isAdminRoute = pathname.startsWith('/vicron-portal-secure-9824x') || pathname.startsWith('/admin');
+
   const [contactModalOpen, setContactModalOpen] = useState(false);
   const [contactInterest, setContactInterest] = useState('General Inquiry');
 
@@ -34,9 +37,9 @@ export default function App() {
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: '#ffffff', color: '#121512' }}>
       <ScrollToTop />
-      <Navbar onOpenContact={() => handleOpenContact('General Inquiry')} />
+      {!isAdminRoute && <Navbar onOpenContact={() => handleOpenContact('General Inquiry')} />}
       
-      <main style={{ flex: 1, backgroundColor: '#ffffff' }}>
+      <main style={{ flex: 1, backgroundColor: isAdminRoute ? '#f5f4ef' : '#ffffff' }}>
         <Routes>
           <Route path="/" element={<Home onOpenContact={handleOpenContact} />} />
           <Route path="/our-equipments" element={<OurEquipments onOpenContact={handleOpenContact} />} />
@@ -52,13 +55,15 @@ export default function App() {
         </Routes>
       </main>
 
-      <Footer onOpenContact={() => handleOpenContact('General Inquiry')} />
+      {!isAdminRoute && <Footer onOpenContact={() => handleOpenContact('General Inquiry')} />}
       
-      <ContactModal
-        isOpen={contactModalOpen}
-        onClose={() => setContactModalOpen(false)}
-        initialInterest={contactInterest}
-      />
+      {!isAdminRoute && (
+        <ContactModal
+          isOpen={contactModalOpen}
+          onClose={() => setContactModalOpen(false)}
+          initialInterest={contactInterest}
+        />
+      )}
     </div>
   );
 }

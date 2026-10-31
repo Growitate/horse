@@ -21,7 +21,7 @@ const CATEGORIES = [
 ];
 
 export default function Admin() {
-  const [token, setToken] = useState(() => localStorage.getItem('vicron_admin_token') || '');
+  const [token, setToken] = useState('');
   const [passwordInput, setPasswordInput] = useState('Vicron #199562 Maddur');
   const [showPassword, setShowPassword] = useState(false);
   const [authError, setAuthError] = useState('');
@@ -66,13 +66,6 @@ export default function Admin() {
     setToken('');
     setPasswordInput('Vicron #199562 Maddur');
   };
-
-  // Auto-login on load with autofilled password
-  useEffect(() => {
-    if (!token && passwordInput) {
-      handleLogin();
-    }
-  }, []);
 
   // Fetch products
   const fetchProducts = async () => {
@@ -265,23 +258,23 @@ export default function Admin() {
   // --- LOGIN VIEW ---
   if (!token) {
     return (
-      <div style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
-        <div style={{ width: '100%', maxWidth: '420px', backgroundColor: '#ffffff', borderRadius: '24px', padding: '40px 32px', boxShadow: '0 20px 50px rgba(0,0,0,0.08)', border: '1px solid rgba(0,0,0,0.08)' }}>
+      <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '24px', backgroundColor: '#0f1410' }}>
+        <div style={{ width: '100%', maxWidth: '440px', backgroundColor: '#ffffff', borderRadius: '24px', padding: '42px 36px', boxShadow: '0 25px 60px rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.1)' }}>
           <div style={{ textAlign: 'center', marginBottom: '28px' }}>
-            <div style={{ width: '56px', height: '56px', borderRadius: '50%', backgroundColor: 'rgba(197, 146, 35, 0.12)', color: 'var(--accent-gold)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
-              <Lock size={26} />
+            <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', marginBottom: '14px' }}>
+              <img src="/assets/vicron-exact-logo-gold.png" alt="Vicron" style={{ height: '44px', width: 'auto' }} onError={(e) => { e.target.style.display = 'none'; }} />
             </div>
-            <h1 style={{ fontSize: '1.75rem', fontWeight: 800, margin: '0 0 8px 0', color: 'var(--text-main)' }}>
-              Vicron Admin
+            <h1 style={{ fontSize: '1.65rem', fontWeight: 800, margin: '0 0 6px 0', color: '#121512', letterSpacing: '-0.02em' }}>
+              Vicron Overseas Admin
             </h1>
-            <p style={{ margin: 0, fontSize: '0.90rem', color: 'var(--text-muted)' }}>
-              Enter password to manage website products
+            <p style={{ margin: 0, fontSize: '0.88rem', color: '#666' }}>
+              Enter password to access product management
             </p>
           </div>
 
-          <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+          <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
             <div>
-              <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#444', marginBottom: '6px' }}>
+              <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#333', marginBottom: '8px' }}>
                 Admin Password
               </label>
               <div style={{ position: 'relative' }}>
@@ -289,15 +282,15 @@ export default function Admin() {
                   type={showPassword ? "text" : "password"}
                   required
                   autoFocus
-                  placeholder="Enter password..."
+                  placeholder="Enter admin password..."
                   value={passwordInput}
                   onChange={(e) => setPasswordInput(e.target.value)}
-                  style={{ width: '100%', padding: '12px 45px 12px 16px', backgroundColor: '#f8f7f4', border: '1px solid rgba(0,0,0,0.12)', borderRadius: '12px', fontSize: '1rem', outline: 'none' }}
+                  style={{ width: '100%', padding: '13px 45px 13px 16px', backgroundColor: '#f8f7f4', border: '1.5px solid rgba(0,0,0,0.12)', borderRadius: '12px', fontSize: '1rem', outline: 'none', color: '#111' }}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(p => !p)}
-                  style={{ position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: '#666', padding: '4px', display: 'flex', alignItems: 'center' }}
+                  style={{ position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: '#777', padding: '4px', display: 'flex', alignItems: 'center' }}
                   title={showPassword ? 'Hide password' : 'Show password'}
                 >
                   <Eye size={18} />
@@ -306,7 +299,7 @@ export default function Admin() {
             </div>
 
             {authError && (
-              <div style={{ padding: '10px 14px', borderRadius: '8px', backgroundColor: '#fee2e2', color: '#b91c1c', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <div style={{ padding: '10px 14px', borderRadius: '10px', backgroundColor: '#fee2e2', color: '#b91c1c', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <AlertCircle size={16} />
                 <span>{authError}</span>
               </div>
@@ -316,12 +309,23 @@ export default function Admin() {
               type="submit"
               disabled={authLoading}
               className="btn-primary"
-              style={{ padding: '14px', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
+              style={{ padding: '14px', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', fontSize: '0.96rem', fontWeight: 700 }}
             >
-              <span>{authLoading ? 'Verifying...' : 'Access Admin Dashboard'}</span>
+              <span>{authLoading ? 'Verifying...' : 'Connect to Admin Dashboard'}</span>
               <ArrowUpRight size={18} />
             </button>
           </form>
+
+          <div style={{ marginTop: '24px', textAlign: 'center' }}>
+            <a 
+              href="/" 
+              style={{ fontSize: '0.82rem', color: '#777', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+              onMouseOver={(e) => e.target.style.color = '#111'}
+              onMouseOut={(e) => e.target.style.color = '#777'}
+            >
+              ← Back to Vicron Overseas
+            </a>
+          </div>
         </div>
       </div>
     );
@@ -329,8 +333,43 @@ export default function Admin() {
 
   // --- DASHBOARD VIEW ---
   return (
-    <div style={{ minHeight: '90vh', backgroundColor: '#fbfbf9', padding: '32px 20px 80px' }}>
-      <div className="container" style={{ maxWidth: '1280px' }}>
+    <div style={{ minHeight: '100vh', backgroundColor: '#fbfbf9' }}>
+      {/* Standalone Admin Header Bar */}
+      <header style={{ backgroundColor: '#101511', borderBottom: '1px solid rgba(255,255,255,0.08)', padding: '16px 28px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'sticky', top: 0, zIndex: 100 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+          <img src="/assets/vicron-exact-logo-gold.png" alt="Vicron" style={{ height: '32px', width: 'auto' }} onError={(e) => { e.target.style.display = 'none'; }} />
+          <div>
+            <div style={{ color: '#ffffff', fontWeight: 800, fontSize: '1.05rem', letterSpacing: '0.02em', textTransform: 'uppercase' }}>
+              Vicron Overseas
+            </div>
+            <div style={{ color: 'var(--accent-gold)', fontSize: '0.74rem', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+              Product Management Portal
+            </div>
+          </div>
+        </div>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <a
+            href="/our-equipments?category=Horse+Boots"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ padding: '8px 14px', borderRadius: '10px', backgroundColor: 'rgba(255,255,255,0.08)', color: '#ffffff', textDecoration: 'none', fontSize: '0.82rem', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+          >
+            <span>View Live Catalog</span>
+            <ArrowUpRight size={14} />
+          </a>
+          <button
+            onClick={handleLogout}
+            style={{ padding: '8px 14px', borderRadius: '10px', backgroundColor: 'rgba(239, 68, 68, 0.15)', border: '1px solid rgba(239, 68, 68, 0.3)', color: '#fca5a5', fontSize: '0.82rem', fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: '6px', cursor: 'pointer' }}
+          >
+            <LogOut size={14} />
+            <span>Logout</span>
+          </button>
+        </div>
+      </header>
+
+      <div style={{ padding: '32px 20px 80px' }}>
+        <div className="container" style={{ maxWidth: '1280px' }}>
         
         {/* Top Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', marginBottom: '28px' }}>
@@ -356,14 +395,6 @@ export default function Admin() {
             >
               <Plus size={18} />
               <span>Add New Product</span>
-            </button>
-
-            <button
-              onClick={handleLogout}
-              style={{ padding: '10px 16px', borderRadius: '12px', border: '1px solid rgba(0,0,0,0.1)', backgroundColor: '#ffffff', color: '#666', display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.88rem', cursor: 'pointer' }}
-            >
-              <LogOut size={16} />
-              <span>Logout</span>
             </button>
           </div>
         </div>
@@ -673,6 +704,7 @@ export default function Admin() {
         </div>
       )}
 
+      </div>
     </div>
   );
 }
