@@ -733,16 +733,39 @@ export default function Admin() {
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.80rem', fontWeight: 600, color: '#444', marginBottom: '4px' }}>
-                  Technical Specifications (Key: Value format, one per line)
-                </label>
-                <textarea
-                  rows={3}
-                  placeholder="material: 600D Waterproof Ripstop&#10;protection: 18mm Shock Absorbing Foam&#10;fastening: Wide Multi-Point Velcro Closures"
-                  value={editingProduct.specs}
-                  onChange={(e) => setEditingProduct({ ...editingProduct, specs: e.target.value })}
-                  style={{ width: '100%', padding: '10px 14px', borderRadius: '10px', border: '1px solid rgba(0,0,0,0.12)', backgroundColor: '#f8f7f4', fontSize: '0.90rem', resize: 'vertical' }}
-                />
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.80rem', fontWeight: 600, color: '#444' }}>
+                    <span>Technical Specifications</span>
+                    <span style={{ fontSize: '0.74rem', color: '#888' }}>(Key: Value format, one per line)</span>
+                  </label>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.70rem', padding: '2px 8px', borderRadius: '8px', backgroundColor: '#fee2e2', color: '#b91c1c', fontWeight: 700 }}>
+                    <Lock size={10} /> Locked
+                  </span>
+                </div>
+                <div style={{ position: 'relative' }}>
+                  <textarea
+                    rows={4}
+                    readOnly
+                    placeholder="Technical specifications are locked for this product."
+                    value={editingProduct.specs}
+                    style={{ 
+                      width: '100%', 
+                      padding: '10px 14px', 
+                      borderRadius: '10px', 
+                      border: '1px solid #e5e7eb', 
+                      backgroundColor: '#f3f4f6', 
+                      color: '#4b5563', 
+                      fontSize: '0.88rem', 
+                      resize: 'none', 
+                      cursor: 'not-allowed',
+                      fontFamily: 'monospace'
+                    }}
+                  />
+                  <div style={{ position: 'absolute', right: '12px', bottom: '12px', display: 'flex', alignItems: 'center', gap: '4px', color: '#9ca3af', fontSize: '0.74rem', pointerEvents: 'none' }}>
+                    <Lock size={12} />
+                    <span>Read-only</span>
+                  </div>
+                </div>
               </div>
 
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px', marginTop: '12px' }}>
