@@ -45,6 +45,7 @@ export default function App() {
           <Route path="/certificates" element={<Certifications onOpenContact={handleOpenContact} />} />
           <Route path="/contact" element={<ContactUs />} />
           <Route path="/contact-us" element={<ContactUs />} />
+          <Route path="/vicron-portal-secure-9824x" element={<Admin />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="/404" element={<NotFound />} />
           <Route path="*" element={<NotFound />} />

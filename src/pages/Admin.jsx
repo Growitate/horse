@@ -22,7 +22,8 @@ const CATEGORIES = [
 
 export default function Admin() {
   const [token, setToken] = useState(() => localStorage.getItem('vicron_admin_token') || '');
-  const [passwordInput, setPasswordInput] = useState('');
+  const [passwordInput, setPasswordInput] = useState('Vicron #199562 Maddur');
+  const [showPassword, setShowPassword] = useState(false);
   const [authError, setAuthError] = useState('');
   const [authLoading, setAuthLoading] = useState(false);
 
@@ -37,7 +38,7 @@ export default function Admin() {
 
   // Handle Login
   const handleLogin = async (e) => {
-    e.preventDefault();
+    if (e && e.preventDefault) e.preventDefault();
     setAuthLoading(true);
     setAuthError('');
     try {
@@ -50,7 +51,6 @@ export default function Admin() {
       if (res.ok && data.success) {
         localStorage.setItem('vicron_admin_token', data.token);
         setToken(data.token);
-        setPasswordInput('');
       } else {
         setAuthError(data.error || 'Incorrect password');
       }
@@ -64,7 +64,15 @@ export default function Admin() {
   const handleLogout = () => {
     localStorage.removeItem('vicron_admin_token');
     setToken('');
+    setPasswordInput('Vicron #199562 Maddur');
   };
+
+  // Auto-login on load with autofilled password
+  useEffect(() => {
+    if (!token && passwordInput) {
+      handleLogin();
+    }
+  }, []);
 
   // Fetch products
   const fetchProducts = async () => {
@@ -276,15 +284,25 @@ export default function Admin() {
               <label style={{ display: 'block', fontSize: '0.82rem', fontWeight: 600, color: '#444', marginBottom: '6px' }}>
                 Admin Password
               </label>
-              <input
-                type="password"
-                required
-                autoFocus
-                placeholder="Enter password..."
-                value={passwordInput}
-                onChange={(e) => setPasswordInput(e.target.value)}
-                style={{ width: '100%', padding: '12px 16px', backgroundColor: '#f8f7f4', border: '1px solid rgba(0,0,0,0.12)', borderRadius: '12px', fontSize: '1rem', outline: 'none' }}
-              />
+              <div style={{ position: 'relative' }}>
+                <input
+                  type={showPassword ? "text" : "password"}
+                  required
+                  autoFocus
+                  placeholder="Enter password..."
+                  value={passwordInput}
+                  onChange={(e) => setPasswordInput(e.target.value)}
+                  style={{ width: '100%', padding: '12px 45px 12px 16px', backgroundColor: '#f8f7f4', border: '1px solid rgba(0,0,0,0.12)', borderRadius: '12px', fontSize: '1rem', outline: 'none' }}
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(p => !p)}
+                  style={{ position: 'absolute', right: '12px', top: '50%', transform: 'translateY(-50%)', background: 'none', border: 'none', cursor: 'pointer', color: '#666', padding: '4px', display: 'flex', alignItems: 'center' }}
+                  title={showPassword ? 'Hide password' : 'Show password'}
+                >
+                  <Eye size={18} />
+                </button>
+              </div>
             </div>
 
             {authError && (
@@ -658,3 +676,4 @@ export default function Admin() {
     </div>
   );
 }
+
