@@ -363,84 +363,151 @@ export default function Admin() {
         </div>
       </header>
 
-      <div style={{ padding: '32px 20px 80px' }}>
-        <div className="container" style={{ maxWidth: '1280px' }}>
+      {/* Responsive Styles for Sidebar Layout */}
+      <style>{`
+        @media (max-width: 960px) {
+          .admin-workspace-layout {
+            flex-direction: column !important;
+          }
+          .admin-sidebar {
+            width: 100% !important;
+            min-width: 100% !important;
+            border-right: none !important;
+            border-bottom: 1px solid rgba(0,0,0,0.08) !important;
+            padding: 16px 20px !important;
+          }
+          .admin-main-content {
+            padding: 24px 16px 60px !important;
+          }
+        }
+      `}</style>
+
+      {/* Main Workspace Layout (Sidebar on Left + Content on Right) */}
+      <div className="admin-workspace-layout" style={{ display: 'flex', flex: 1, minHeight: 'calc(100vh - 65px)', backgroundColor: '#fbfbf9' }}>
         
-        {/* Navigation Tabs Bar */}
-        <div style={{ display: 'flex', gap: '10px', borderBottom: '1px solid rgba(0,0,0,0.08)', marginBottom: '28px', paddingBottom: '14px', flexWrap: 'wrap', alignItems: 'center' }}>
-          <button
-            style={{
-              padding: '10px 20px',
-              borderRadius: '12px',
-              border: 'none',
-              backgroundColor: '#121512',
-              color: '#ffffff',
-              fontWeight: 600,
-              fontSize: '0.90rem',
-              cursor: 'default',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              boxShadow: '0 4px 14px rgba(0,0,0,0.15)'
-            }}
-          >
-            <Layers size={16} />
-            <span>Product Management</span>
-            <span style={{ fontSize: '0.74rem', padding: '2px 8px', borderRadius: '10px', backgroundColor: 'rgba(255,255,255,0.2)', color: '#ffffff', fontWeight: 700 }}>
-              {products.length}
-            </span>
-          </button>
+        {/* LEFT SIDEBAR */}
+        <aside className="admin-sidebar" style={{
+          width: '280px',
+          minWidth: '280px',
+          backgroundColor: '#ffffff',
+          borderRight: '1px solid rgba(0,0,0,0.08)',
+          padding: '28px 18px',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          gap: '24px'
+        }}>
+          <div>
+            <div style={{ fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: '#9ca3af', padding: '0 10px 14px 10px', borderBottom: '1px solid #f3f4f6', marginBottom: '16px' }}>
+              Management Navigation
+            </div>
 
-          <button
-            onClick={() => setLockedModalFeature('Category management')}
-            style={{
-              padding: '10px 20px',
-              borderRadius: '12px',
-              border: '1px solid rgba(0,0,0,0.08)',
-              backgroundColor: '#ffffff',
-              color: '#4b5563',
-              fontWeight: 600,
-              fontSize: '0.90rem',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              transition: 'all 0.2s ease'
-            }}
-          >
-            <FolderTree size={16} />
-            <span>Category management</span>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', fontSize: '0.70rem', padding: '2px 8px', borderRadius: '10px', backgroundColor: '#fee2e2', color: '#b91c1c', fontWeight: 700 }}>
-              <Lock size={10} />
-              <span>Locked</span>
-            </span>
-          </button>
+            <nav style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              {/* Product Management (Active) */}
+              <button
+                style={{
+                  width: '100%',
+                  padding: '12px 14px',
+                  borderRadius: '12px',
+                  border: 'none',
+                  backgroundColor: '#121512',
+                  color: '#ffffff',
+                  fontWeight: 600,
+                  fontSize: '0.88rem',
+                  cursor: 'default',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  boxShadow: '0 4px 12px rgba(0,0,0,0.12)'
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <Layers size={17} />
+                  <span>Product Management</span>
+                </div>
+                <span style={{ fontSize: '0.74rem', padding: '2px 8px', borderRadius: '10px', backgroundColor: 'rgba(255,255,255,0.2)', color: '#ffffff', fontWeight: 700 }}>
+                  {products.length}
+                </span>
+              </button>
 
-          <button
-            onClick={() => setLockedModalFeature('Hero banner image updation')}
-            style={{
-              padding: '10px 20px',
-              borderRadius: '12px',
-              border: '1px solid rgba(0,0,0,0.08)',
-              backgroundColor: '#ffffff',
-              color: '#4b5563',
-              fontWeight: 600,
-              fontSize: '0.90rem',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px',
-              transition: 'all 0.2s ease'
-            }}
-          >
-            <ImageIcon size={16} />
-            <span>Hero banner image updation</span>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', fontSize: '0.70rem', padding: '2px 8px', borderRadius: '10px', backgroundColor: '#fee2e2', color: '#b91c1c', fontWeight: 700 }}>
-              <Lock size={10} />
-              <span>Locked</span>
-            </span>
-          </button>
-        </div>
+              {/* Category Management (Locked) */}
+              <button
+                onClick={() => setLockedModalFeature('Category management')}
+                style={{
+                  width: '100%',
+                  padding: '12px 14px',
+                  borderRadius: '12px',
+                  border: '1px solid rgba(0,0,0,0.06)',
+                  backgroundColor: '#ffffff',
+                  color: '#4b5563',
+                  fontWeight: 600,
+                  fontSize: '0.88rem',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  transition: 'all 0.15s ease'
+                }}
+                onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#f9fafb'}
+                onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#ffffff'}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <FolderTree size={17} color="#6b7280" />
+                  <span>Category management</span>
+                </div>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', fontSize: '0.68rem', padding: '2px 7px', borderRadius: '8px', backgroundColor: '#fee2e2', color: '#b91c1c', fontWeight: 700 }}>
+                  <Lock size={10} />
+                  <span>Locked</span>
+                </span>
+              </button>
+
+              {/* Hero Banner Image Updation (Locked) */}
+              <button
+                onClick={() => setLockedModalFeature('Hero banner image updation')}
+                style={{
+                  width: '100%',
+                  padding: '12px 14px',
+                  borderRadius: '12px',
+                  border: '1px solid rgba(0,0,0,0.06)',
+                  backgroundColor: '#ffffff',
+                  color: '#4b5563',
+                  fontWeight: 600,
+                  fontSize: '0.88rem',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  transition: 'all 0.15s ease'
+                }}
+                onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#f9fafb'}
+                onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#ffffff'}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <ImageIcon size={17} color="#6b7280" />
+                  <span>Hero banner image updation</span>
+                </div>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', fontSize: '0.68rem', padding: '2px 7px', borderRadius: '8px', backgroundColor: '#fee2e2', color: '#b91c1c', fontWeight: 700 }}>
+                  <Lock size={10} />
+                  <span>Locked</span>
+                </span>
+              </button>
+            </nav>
+          </div>
+
+          {/* Sidebar Footer Info */}
+          <div style={{ padding: '16px', borderRadius: '14px', backgroundColor: '#f9fafb', border: '1px solid #f3f4f6' }}>
+            <div style={{ fontSize: '0.74rem', fontWeight: 700, color: '#374151', marginBottom: '4px' }}>
+              Vicron Portal
+            </div>
+            <div style={{ fontSize: '0.72rem', color: '#9ca3af', lineHeight: 1.45 }}>
+              Active catalog with instant storefront publishing.
+            </div>
+          </div>
+        </aside>
+
+        {/* RIGHT MAIN CONTENT AREA */}
+        <main className="admin-main-content" style={{ flex: 1, padding: '32px 36px 80px', overflowX: 'hidden' }}>
+          <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
 
         {/* Top Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', marginBottom: '28px' }}>
@@ -603,6 +670,8 @@ export default function Admin() {
           </div>
         )}
 
+          </div>
+        </main>
       </div>
 
       {/* --- ADD / EDIT MODAL --- */}
@@ -889,7 +958,6 @@ export default function Admin() {
         </div>
       )}
 
-      </div>
     </div>
   );
 }
