@@ -7,15 +7,8 @@ import {
 
 const CATEGORIES = [
   'Horse Rugs & Blankets',
-  'Turnout Rugs',
-  'Stable rugs',
-  'Australian Check Rugs',
-  'Excercise Sheet Rugs',
-  'Mesh Rugs',
-  'Fleece & Anti Pilling Rugs',
-  'Horse Blazers',
-  'Halters & Lead Ropes',
   'Equestrian Bags',
+  'Halters & Lead Ropes',
   'Saddle Pads',
   'Horse Boots & Bandages',
   'Bridles'
