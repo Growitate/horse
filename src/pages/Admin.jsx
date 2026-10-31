@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { 
   Lock, LogOut, Plus, Search, Trash2, Edit3, Eye, ArrowUpRight, 
-  Upload, Check, AlertCircle, Save, X, RefreshCw, Layers, ShieldCheck
+  Upload, Check, AlertCircle, Save, X, RefreshCw, Layers, ShieldCheck,
+  FolderTree, Image as ImageIcon
 } from 'lucide-react';
 
 const CATEGORIES = [
@@ -28,6 +29,7 @@ export default function Admin() {
   const [authLoading, setAuthLoading] = useState(false);
 
   // Dashboard state
+  const [activeTab, setActiveTab] = useState('products'); // 'products', 'categories', 'hero'
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState('');
@@ -371,7 +373,90 @@ export default function Admin() {
       <div style={{ padding: '32px 20px 80px' }}>
         <div className="container" style={{ maxWidth: '1280px' }}>
         
-        {/* Top Header */}
+        {/* Navigation Tabs Bar */}
+        <div style={{ display: 'flex', gap: '10px', borderBottom: '1px solid rgba(0,0,0,0.08)', marginBottom: '28px', paddingBottom: '14px', flexWrap: 'wrap', alignItems: 'center' }}>
+          <button
+            onClick={() => setActiveTab('products')}
+            style={{
+              padding: '10px 20px',
+              borderRadius: '12px',
+              border: activeTab === 'products' ? 'none' : '1px solid rgba(0,0,0,0.08)',
+              backgroundColor: activeTab === 'products' ? '#121512' : '#ffffff',
+              color: activeTab === 'products' ? '#ffffff' : '#4b5563',
+              fontWeight: 600,
+              fontSize: '0.90rem',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              boxShadow: activeTab === 'products' ? '0 4px 14px rgba(0,0,0,0.15)' : 'none',
+              transition: 'all 0.2s ease'
+            }}
+          >
+            <Layers size={16} />
+            <span>Product Management</span>
+            <span style={{ fontSize: '0.74rem', padding: '2px 8px', borderRadius: '10px', backgroundColor: activeTab === 'products' ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.06)', color: activeTab === 'products' ? '#ffffff' : '#374151', fontWeight: 700 }}>
+              {products.length}
+            </span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab('categories')}
+            style={{
+              padding: '10px 20px',
+              borderRadius: '12px',
+              border: activeTab === 'categories' ? 'none' : '1px solid rgba(0,0,0,0.08)',
+              backgroundColor: activeTab === 'categories' ? '#121512' : '#ffffff',
+              color: activeTab === 'categories' ? '#ffffff' : '#4b5563',
+              fontWeight: 600,
+              fontSize: '0.90rem',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              boxShadow: activeTab === 'categories' ? '0 4px 14px rgba(0,0,0,0.15)' : 'none',
+              transition: 'all 0.2s ease'
+            }}
+          >
+            <FolderTree size={16} />
+            <span>Category management</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', fontSize: '0.70rem', padding: '2px 8px', borderRadius: '10px', backgroundColor: activeTab === 'categories' ? '#dc2626' : '#fee2e2', color: activeTab === 'categories' ? '#ffffff' : '#b91c1c', fontWeight: 700 }}>
+              <Lock size={10} />
+              <span>Locked</span>
+            </span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab('hero')}
+            style={{
+              padding: '10px 20px',
+              borderRadius: '12px',
+              border: activeTab === 'hero' ? 'none' : '1px solid rgba(0,0,0,0.08)',
+              backgroundColor: activeTab === 'hero' ? '#121512' : '#ffffff',
+              color: activeTab === 'hero' ? '#ffffff' : '#4b5563',
+              fontWeight: 600,
+              fontSize: '0.90rem',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              boxShadow: activeTab === 'hero' ? '0 4px 14px rgba(0,0,0,0.15)' : 'none',
+              transition: 'all 0.2s ease'
+            }}
+          >
+            <ImageIcon size={16} />
+            <span>Hero banner image updation</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', fontSize: '0.70rem', padding: '2px 8px', borderRadius: '10px', backgroundColor: activeTab === 'hero' ? '#dc2626' : '#fee2e2', color: activeTab === 'hero' ? '#ffffff' : '#b91c1c', fontWeight: 700 }}>
+              <Lock size={10} />
+              <span>Locked</span>
+            </span>
+          </button>
+        </div>
+
+        {/* TAB 1: PRODUCT MANAGEMENT */}
+        {activeTab === 'products' && (
+          <div>
+            {/* Top Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', marginBottom: '28px' }}>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -529,6 +614,241 @@ export default function Admin() {
                 </div>
               </div>
             ))}
+          </div>
+        )}
+          </div>
+        )}
+
+        {/* TAB 2: CATEGORY MANAGEMENT (LOCKED) */}
+        {activeTab === 'categories' && (
+          <div>
+            {/* Header */}
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', marginBottom: '24px' }}>
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <h1 style={{ fontSize: '1.9rem', fontWeight: 800, margin: 0, color: 'var(--text-main)' }}>
+                    Category management
+                  </h1>
+                  <span style={{ backgroundColor: '#fee2e2', color: '#b91c1c', padding: '4px 12px', borderRadius: '20px', fontSize: '0.78rem', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                    <Lock size={12} />
+                    <span>Locked</span>
+                  </span>
+                </div>
+                <p style={{ margin: '4px 0 0', fontSize: '0.90rem', color: 'var(--text-muted)' }}>
+                  Manage storefront category taxonomy, filter hierarchies, and equipment routing.
+                </p>
+              </div>
+
+              <button
+                disabled
+                style={{ padding: '10px 18px', borderRadius: '12px', border: '1px solid rgba(0,0,0,0.1)', backgroundColor: '#f3f4f6', color: '#9ca3af', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.88rem', cursor: 'not-allowed', fontWeight: 600 }}
+              >
+                <Lock size={15} />
+                <span>Add New Category</span>
+              </button>
+            </div>
+
+            {/* Lock Notice Banner */}
+            <div style={{ backgroundColor: '#ffffff', borderRadius: '18px', padding: '22px 26px', border: '1px solid #fecaca', boxShadow: '0 4px 20px rgba(0,0,0,0.03)', marginBottom: '26px', display: 'flex', alignItems: 'flex-start', gap: '16px' }}>
+              <div style={{ width: '44px', height: '44px', borderRadius: '50%', backgroundColor: '#fee2e2', color: '#dc2626', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <Lock size={22} />
+              </div>
+              <div style={{ flex: 1 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+                  <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: '#991b1b' }}>
+                    Category Management is Locked
+                  </h3>
+                  <span style={{ fontSize: '0.74rem', padding: '2px 8px', borderRadius: '6px', backgroundColor: '#fef2f2', color: '#b91c1c', fontWeight: 700 }}>
+                    Security Protected
+                  </span>
+                </div>
+                <p style={{ margin: 0, fontSize: '0.88rem', color: '#4b5563', lineHeight: 1.55 }}>
+                  Category taxonomy directly controls website routing, search parameters, and navigation menus. Modifying categories is currently locked by the administrator to prevent broken catalog indexes.
+                </p>
+              </div>
+            </div>
+
+            {/* Existing Categories Grid (Read-Only / Locked Display) */}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '16px' }}>
+              {CATEGORIES.map((cat, idx) => {
+                const count = products.filter(p => p.category === cat).length;
+                return (
+                  <div 
+                    key={cat} 
+                    style={{ 
+                      backgroundColor: '#ffffff', 
+                      borderRadius: '16px', 
+                      padding: '20px', 
+                      border: '1px solid rgba(0,0,0,0.08)', 
+                      boxShadow: '0 2px 10px rgba(0,0,0,0.02)',
+                      position: 'relative'
+                    }}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '12px' }}>
+                      <div style={{ width: '36px', height: '36px', borderRadius: '10px', backgroundColor: 'rgba(197, 146, 35, 0.12)', color: 'var(--accent-gold)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '0.85rem' }}>
+                        {(idx + 1).toString().padStart(2, '0')}
+                      </div>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.72rem', padding: '3px 8px', borderRadius: '6px', backgroundColor: '#f3f4f6', color: '#6b7280', fontWeight: 600 }}>
+                        <Lock size={10} /> Locked
+                      </span>
+                    </div>
+                    
+                    <h4 style={{ margin: '0 0 6px 0', fontSize: '1rem', fontWeight: 700, color: '#111827' }}>
+                      {cat}
+                    </h4>
+                    <p style={{ margin: '0 0 16px 0', fontSize: '0.82rem', color: '#6b7280' }}>
+                      Live in catalog • {count} active {count === 1 ? 'product' : 'products'}
+                    </p>
+
+                    <div style={{ display: 'flex', gap: '8px', paddingTop: '12px', borderTop: '1px solid #f3f4f6' }}>
+                      <button
+                        disabled
+                        style={{ flex: 1, padding: '7px 12px', borderRadius: '8px', border: '1px solid #e5e7eb', backgroundColor: '#f9fafb', color: '#9ca3af', fontSize: '0.80rem', fontWeight: 600, cursor: 'not-allowed', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}
+                      >
+                        <Lock size={12} /> Edit
+                      </button>
+                      <button
+                        disabled
+                        style={{ flex: 1, padding: '7px 12px', borderRadius: '8px', border: '1px solid #e5e7eb', backgroundColor: '#f9fafb', color: '#9ca3af', fontSize: '0.80rem', fontWeight: 600, cursor: 'not-allowed', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}
+                      >
+                        <Lock size={12} /> Reorder
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* TAB 3: HERO BANNER IMAGE UPDATION (LOCKED) */}
+        {activeTab === 'hero' && (
+          <div>
+            {/* Header */}
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', marginBottom: '24px' }}>
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <h1 style={{ fontSize: '1.9rem', fontWeight: 800, margin: 0, color: 'var(--text-main)' }}>
+                    Hero banner image updation
+                  </h1>
+                  <span style={{ backgroundColor: '#fee2e2', color: '#b91c1c', padding: '4px 12px', borderRadius: '20px', fontSize: '0.78rem', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
+                    <Lock size={12} />
+                    <span>Locked</span>
+                  </span>
+                </div>
+                <p style={{ margin: '4px 0 0', fontSize: '0.90rem', color: 'var(--text-muted)' }}>
+                  Update homepage hero carousel slides, banner image assets, headlines, and call-to-action buttons.
+                </p>
+              </div>
+
+              <button
+                disabled
+                style={{ padding: '10px 18px', borderRadius: '12px', border: '1px solid rgba(0,0,0,0.1)', backgroundColor: '#f3f4f6', color: '#9ca3af', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.88rem', cursor: 'not-allowed', fontWeight: 600 }}
+              >
+                <Lock size={15} />
+                <span>Add New Slide</span>
+              </button>
+            </div>
+
+            {/* Lock Notice Banner */}
+            <div style={{ backgroundColor: '#ffffff', borderRadius: '18px', padding: '22px 26px', border: '1px solid #fecaca', boxShadow: '0 4px 20px rgba(0,0,0,0.03)', marginBottom: '26px', display: 'flex', alignItems: 'flex-start', gap: '16px' }}>
+              <div style={{ width: '44px', height: '44px', borderRadius: '50%', backgroundColor: '#fee2e2', color: '#dc2626', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <Lock size={22} />
+              </div>
+              <div style={{ flex: 1 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+                  <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: '#991b1b' }}>
+                    Hero Banner Image Updation is Locked
+                  </h3>
+                  <span style={{ fontSize: '0.74rem', padding: '2px 8px', borderRadius: '6px', backgroundColor: '#fef2f2', color: '#b91c1c', fontWeight: 700 }}>
+                    Security Protected
+                  </span>
+                </div>
+                <p style={{ margin: 0, fontSize: '0.88rem', color: '#4b5563', lineHeight: 1.55 }}>
+                  Hero banner images are calibrated for high-resolution retina displays, mobile aspect ratios, and Core Web Vitals (LCP) performance. Modifying or replacing banner images is currently locked by the administrator.
+                </p>
+              </div>
+            </div>
+
+            {/* Current Hero Slides Grid */}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '20px' }}>
+              {[
+                {
+                  id: 1,
+                  title: "High-Performance Equestrian Gear",
+                  subtitle: "Engineered for elite equestrians worldwide. Crafted with precision in Kanpur, India.",
+                  image: "/assets/hero-banner-main.png",
+                  badge: "Slide 01 • Active"
+                },
+                {
+                  id: 2,
+                  title: "Custom OEM & Private Label Solutions",
+                  subtitle: "From rapid prototype sampling to scheduled container dispatches with full ISO 9001:2015 quality compliance.",
+                  image: "/assets/hero-banner-oem.png",
+                  badge: "Slide 02 • Active"
+                },
+                {
+                  id: 3,
+                  title: "Delivering Reliable Equestrian Gear Across The Globe",
+                  subtitle: "Serving USA, UK, Germany & Australia with specialized manufacturing equipment and global logistics.",
+                  image: "/assets/manufacturing unit  (2).jpg",
+                  badge: "Slide 03 • Active"
+                }
+              ].map((slide) => (
+                <div 
+                  key={slide.id}
+                  style={{ 
+                    backgroundColor: '#ffffff', 
+                    borderRadius: '20px', 
+                    overflow: 'hidden', 
+                    border: '1px solid rgba(0,0,0,0.08)',
+                    boxShadow: '0 4px 20px rgba(0,0,0,0.04)',
+                    display: 'flex',
+                    flexDirection: 'column'
+                  }}
+                >
+                  {/* Banner Preview Image with Locked Overlay */}
+                  <div style={{ height: '180px', position: 'relative', backgroundColor: '#111', overflow: 'hidden' }}>
+                    <img 
+                      src={slide.image} 
+                      alt={slide.title}
+                      onError={(e) => { e.target.src = '/assets/hero-banner-main.png'; }}
+                      style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.88 }} 
+                    />
+                    <div style={{ position: 'absolute', top: '12px', left: '12px', padding: '4px 10px', borderRadius: '8px', backgroundColor: 'rgba(0,0,0,0.7)', color: '#fff', fontSize: '0.75rem', fontWeight: 700, backdropFilter: 'blur(4px)' }}>
+                      {slide.badge}
+                    </div>
+                    <div style={{ position: 'absolute', top: '12px', right: '12px', padding: '4px 10px', borderRadius: '8px', backgroundColor: '#fee2e2', color: '#b91c1c', fontSize: '0.75rem', fontWeight: 700, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                      <Lock size={11} /> Locked
+                    </div>
+                  </div>
+
+                  <div style={{ padding: '20px', display: 'flex', flexDirection: 'column', flex: 1 }}>
+                    <h4 style={{ margin: '0 0 8px 0', fontSize: '1.05rem', fontWeight: 700, color: '#111827' }}>
+                      {slide.title}
+                    </h4>
+                    <p style={{ margin: '0 0 16px 0', fontSize: '0.84rem', color: '#6b7280', lineHeight: 1.4, flex: 1 }}>
+                      {slide.subtitle}
+                    </p>
+
+                    <div style={{ display: 'flex', gap: '10px', paddingTop: '14px', borderTop: '1px solid #f3f4f6' }}>
+                      <button
+                        disabled
+                        style={{ flex: 1, padding: '9px 14px', borderRadius: '10px', border: '1px solid #e5e7eb', backgroundColor: '#f9fafb', color: '#9ca3af', fontSize: '0.82rem', fontWeight: 600, cursor: 'not-allowed', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
+                      >
+                        <Lock size={13} /> Update Image
+                      </button>
+                      <button
+                        disabled
+                        style={{ flex: 1, padding: '9px 14px', borderRadius: '10px', border: '1px solid #e5e7eb', backgroundColor: '#f9fafb', color: '#9ca3af', fontSize: '0.82rem', fontWeight: 600, cursor: 'not-allowed', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
+                      >
+                        <Lock size={13} /> Edit Text
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         )}
 
