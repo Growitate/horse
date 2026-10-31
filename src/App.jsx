@@ -24,7 +24,11 @@ function ScrollToTop() {
 
 export default function App() {
   const { pathname } = useLocation();
-  const isAdminRoute = pathname.startsWith('/vicron-portal-secure-9824x') || pathname.startsWith('/admin');
+  const isAdminRoute = 
+    pathname.startsWith('/mgmt') || 
+    pathname.startsWith('/vicron-mgmt') || 
+    pathname.startsWith('/vicron-portal-secure-9824x') || 
+    pathname.startsWith('/admin');
 
   const [contactModalOpen, setContactModalOpen] = useState(false);
   const [contactInterest, setContactInterest] = useState('General Inquiry');
@@ -48,6 +52,9 @@ export default function App() {
           <Route path="/certificates" element={<Certifications onOpenContact={handleOpenContact} />} />
           <Route path="/contact" element={<ContactUs />} />
           <Route path="/contact-us" element={<ContactUs />} />
+          <Route path="/mgmt" element={<Admin />} />
+          <Route path="/vicron-mgmt" element={<Admin />} />
+          <Route path="/mgmt-portal" element={<Admin />} />
           <Route path="/vicron-portal-secure-9824x" element={<Admin />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="/404" element={<NotFound />} />
