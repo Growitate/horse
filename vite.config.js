@@ -7,7 +7,11 @@ export default defineConfig({
   server: {
     port: 6190,
     host: true,
-    allowedHosts: ['horse.growithcp.live']
+    allowedHosts: [
+      'horse.growithcp.live',
+      'vicronoverseas.com',
+      '.vicronoverseas.com'
+    ]
   },
   build: {
     rollupOptions: {
